@@ -1,0 +1,64 @@
+\section{What fixed fidelity misses}
+For a full direct sum with letter probabilities $p_i$ and block prices
+$w_i$, let $a_i=w_i/D$, $L_i=a_i-\log p_i$, $r= B/(nD)$,
+$f(q)=H(q)+q\cdot a$, $d(q)=D_{\rm KL}(q\Vert p)$.
+Use $F_n$ for squared fidelity. Put $R'=f(p)$ and
+$P'=\log\sum_i 2^{a_i}$. Here all conditional blocks are products of
+uniform shared indices. We assume (E) and (C).
+
+\begin{theorem}[Two exponents]
+For $R'<r<P'$,
+\[
+ \lim_n -n^{-1}\log(1-F_n(nDr))=\min_{f(q)\ge r}d(q).
+\]
+On an open interval immediately below $R'$ when $L$ is nonconstant,
+\[
+ \lim_n -n^{-1}\log F_n(nDr)=\min_{f(q)\le r}d(q).
+\]
+In particular, equal spectra and equality of all modular moments up
+to any prescribed finite order do not determine either exponent.
+\end{theorem}
+\begin{proof}
+A type $q$ has mass $p_q=2^{-nd(q)+O(\log n)}$ and its normalized vector
+has price $D(nf(q)+O(\log n))$, uniformly by multinomial counting.
+Above the rate, retain all types with $f(q)\le r-\delta$.
+The sum costs at most $nDr$ eventually since the number of types
+is polynomial. Its normalized squared overlap equals their mass.
+For the reverse direction choose a type sequence approaching any
+$q$ with $f(q)>r$. Project any candidate onto the local type
+rectangle. Its normalized overlap squared with that type is at most
+$2^{-\Omega(n)}$ by (C), even when the mass of the type is exponentially
+small. The best scalar fit to the full target by a unit candidate has
+squared error one minus squared fidelity. Inside the rectangle alone the
+error is at least $p_q(1-2^{-\Omega(n)})$ by orthogonal projection onto
+the candidate line, also valid for a zero restriction. Approximate
+boundary distributions by mixing with $q_i^*=2^{a_i-P'}$, where $f=P'$.
+Compactness for the direct bound and then $\delta\downarrow0$ prove the first claim.
+
+Below the rate, summing type amplitudes with (C) and the trivial
+overlap bound gives a lower bound on the decay exponent
+\[
+ \min_q\{d(q)+(f(q)-r)_+\}.
+\]
+Let $Z(t)=\sum_i p_i2^{tL_i}$ and $q_i(t)=p_i2^{tL_i}/Z(t)$.
+Writing $\lambda=t/(1-t)$, direct substitution yields
+\[
+ d(q)-\lambda f(q)=(1+\lambda)
+       [D_{\rm KL}(q\Vert q(t))-\log Z(t)].
+\]
+For $t<0$ we have $-1<\lambda<0$. At $r=f(q(t))$ the positive part
+dominates $-\lambda(f(q)-r)$ with equality at $q(t)$.
+This gives the claimed minimum, also over $f(q)\le r$. Since
+$\frac{d}{dt}f(q(t))=(1-t)(\ln2)\operatorname{Var}_{q(t)}L>0$
+for $t<1$, one can approach this point by types strictly below
+$r$, retaining just that type to match the bound. This works for the
+whole image of $t<0$. For $0<t<1$ the identity likewise minimizes
+$d$ over $f\ge r$ with the same parametrization.
+The parametrized exponent has derivative $\lambda$ in $r$ by the identity
+or differentiation. If the two parity exponents agreed on an interval
+next to their common rate on either side, their slopes would give the
+same $t$, hence the same $\log Z(t)$ by the displayed identity.
+Yet their $Z$ values differ by
+$M^{t-1}\prod_j(1-2^{t u_{e_j}})$ at every nonzero $t$.
+This contradiction proves the last claim.
+\end{proof}

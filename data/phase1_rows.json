@@ -1,0 +1,12 @@
+{
+  "square_curves": 10,
+  "square_cuts": 28,
+  "matchings": 1068,
+  "matching_summary": 4,
+  "isospectral_cuts": 120,
+  "modular_variance": 60,
+  "shapes": 501,
+  "fidelity_bounds": 1024,
+  "arithmetic": 335,
+  "dense_arithmetic": 20
+}

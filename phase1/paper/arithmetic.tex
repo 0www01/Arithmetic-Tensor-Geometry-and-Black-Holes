@@ -1,0 +1,89 @@
+\section{A joint limit for price and arithmetic precision}\label{sec:arith}
+This section changes the approximation problem. Fix an even integer base $a\ge2$. We use input (M) also in its stated even-radix form \cite[Theorem 8.1]{atg}, with $2^{-b}\Z,2^q\Z$ replaced by $a^{-b}\Z,a^q\Z$ and the same binary entropies. The error is normalized by the target norm, but all grid tests are performed on \emph{unnormalized integer arrays in specified bases}.
+
+\begin{definition}[Common gathering point]\label{def:hub}
+Assume a point $o$ in the plane satisfies
+\[
+ \sum_{x\in I}\|x-o\|=\Delta(I)
+\]
+for $I=S$ and every nontrivial label support used by any sector. Simple spectator factors have dimension one.
+\end{definition}
+For example any three collinear sites satisfy the condition with $o$ the median, for every pair and for the full triple. It fails for a full label on a nondegenerate equilateral triangle. For any product target of the indicated form, every tensor of the same minimal local dimensions has price at most the target price: prepare all local indices at $o$ and route each out by its own wire. Equivalently, the common excess bound in \cite[Theorem 8.1]{atg} is zero. This includes the type label in \eqref{eq:type}.
+
+\begin{lemma}[Polynomial precision ratios]\label{lem:amp}
+Let $Y$ be such a gathering-saturated product, with the sites fixed but dimensions allowed to vary with $n$. Suppose
+$Y=Z+G+L$, $Z\in a^{-b}\Z$, $G\in a^q\Z$ entrywise, $b\leq\poly(n)$ and $q\ge1$. For fixed $\eta>0$, if $\|L\|_F/\|Y\|_F\leq1-\eta$ then
+\[
+ w(Y)-\cP(Z)=O_\eta(\log(n+1)).
+\]
+The constant can depend on the sites and the polynomial bound, uniformly in the dimensions.
+\end{lemma}
+\begin{proof}
+We adapt Feng's amplification \cite[Lemma 14.3b]{feng} and retain the small entropy factor. Put $U=Y-G$ and $k=n$. The decomposition for $Y^{\otimes k}$ uses
+\[
+ G'=Y^{\otimes k}-U^{\otimes k},\qquad Z'=U^{\otimes k}-L^{\otimes k},
+ \qquad L'=L^{\otimes k}.
+\]
+Here $G'$ is divisible by $a^q$ since $U$ is integral, and $Z'$ is on grid $a^{-kb}$. The difference defining $Z'$ telescopes into $k$ terms, each with one factor $Z=U-L$ and all other factors $U$ or $L$. Their prices are at most $w=w(Y)$ for the other factors by gathering, so
+$\cP(Z')\le(k-1)w+\cP(Z)+D\log k$.
+Neither $Z$ nor $Z'$ can vanish: the unit entries of the respective targets have distance at least one from $a^q\Z$, contradicting relative error below one.
+
+Set $t=q/(kb+q)$, $\alpha'=\log(1+3(1-\eta)^k)$.
+Since $t$ is at least inverse polynomial, the actual error parameter $\alpha\leq\alpha'$ is eventually at most $t/2$. Input (M) has no excess term for this power. Its entropy is
+$h(t-\alpha,\alpha,1-t)\leq h_2(t)+t\leq t(\log(1/t)+\log e+1)$,
+where $h_2$ is binary entropy. Divide by $t-\alpha\geq t/2$ and use the bound on $\cP(Z')$. This gives a loss at most $D\log k+2D(\log(1/t)+\log e+1)$ for sufficiently large $n$.
+\end{proof}
+
+Take the integral representative
+\[
+ T=\bigoplus_i c_iY_i,\qquad c_i\in\Z\setminus\{0\},\quad M_i=\|Y_i\|_F^2,\quad
+ p_i=\frac{c_i^2M_i}{\sum_j c_j^2M_j},\qquad L_i^*=\log_a|c_i|.
+\]
+Use $J$ from \eqref{eq:J} with these probabilities. Write $L^{*(n)}$ for the sum of $L_i^*$ along the same random word as $J^{(n)}$. The star distinguishes this real log magnitude from the error tensor. In particular $L_i^*$ is \emph{not} a valuation. Define
+\begin{equation}\label{eq:opt}
+ E_n(B,q,b)=\inf_{\substack{\cP(Z)\leq B,\ Z\in a^{-b}\Z\\G\in a^q\Z}}
+ \frac{\|T^{\otimes n}-Z-G\|_F^2}{\|T\|_F^{2n}} .
+\end{equation}
+Lattice conditions are entrywise and $Z=0$ is allowed. Thus the infimum lies in $[0,1]$.
+
+\begin{theorem}[Joint transition]\label{th:joint}
+Assume (E), (M) and Definition~\ref{def:hub}. Let $b_n$ be nonnegative integer and polynomially bounded, $q_n\ge1$ integer, and $v_n=(\log(n+1))^2$. Uniformly in $B_n\ge0$ and $q_n$, for each fixed $0<\eta<1$ and all sufficiently large $n$,
+\begin{align}
+ E_n &\le \Prb[J^{(n)}> B_n,\ L^{*(n)}<q_n+v_n]+a^{-2v_n},\label{eq:aup}\\
+ E_n &\ge (1-\eta)^2\left\{
+ \Prb[J^{(n)}> B_n+2v_n,\ L^{*(n)}\le q_n-v_n]
+ -(n+1)^{m-1}2^{-v_n/D}\right\} .\label{eq:alow}
+\end{align}
+If both marginal variances are positive and
+$B_n=nR+z\sqrt n+o(\sqrt n)$, $q_n=n\E L^*+s\sqrt n+o(\sqrt n)$, then
+\begin{equation}\label{eq:joint}
+ E_n\ \longrightarrow\ \Prb[U>z,\ W<s],\qquad
+ (U,W)\sim N(0,\Cov(J,L^*)),
+\end{equation}
+where the covariance in \eqref{eq:joint} denotes the $2\times2$ covariance matrix of the pair.
+\end{theorem}
+\begin{proof}
+For \eqref{eq:aup} retain the words of price information at most $B_n$ as $Z$ with their integer coefficients. The same exponential sum as in \eqref{eq:lo} pays for them. In each remaining word whose coefficient magnitude is at least $a^{q_n+v_n}$, round every nonzero entry to the nearest multiple of $a^{q_n}$ as $G$. The relative error on that word is at most $a^{-v_n}/2$. Set both arrays to zero on the remaining words and off the target blocks. The squared norm fractions of words equal their probabilities. This proves the upper bound.
+
+For the lower bound partition by type. Exclude types of probability $p_t<2^{-v_n/D}$, whose total probability is bounded by the subtracted term. For any other type in the indicated event, $W_t=J_t+D\log p_t>B_n+v_n$. Locally project onto the subspace of words of that type at \emph{each} site and reorder as in \eqref{eq:type}. This leaves a full rectangular block that includes mismatched words among the sites. Its target is $c_t Y_t$ with $c_t=\prod_i c_i^{n_i}$, and these rectangles are disjoint across types. The maps are coordinate selections and permutations. Thus the grids are preserved and $\cP(Z_t)\leq B_n$ for the restricted candidate. Projecting only onto a diagonal set of matched words would not justify this inference.
+
+Suppose the relative residual in this rectangle were at most $1-\eta$. Set
+$r=\lceil\log_a|c_t|\rceil+\lceil v_n/2\rceil$ and take $\lambda=a^{-r}\operatorname{round}(a^r/c_t)$. For large $n$, $r\leq q_n-1$,
+$r=O(n+v_n)$ and $|\lambda c_t-1|\leq a^{-v_n/2}/2$. Multiplying by $\lambda$ gives an approximation of $Y_t$ with error at most
+$|\lambda c_t|(1-\eta)+|\lambda c_t-1|\leq1-\eta/2$.
+The grids now have parameters $b_n+r$ and $q_n-r$. Nonzero rescaling leaves the price invariant. Lemma~\ref{lem:amp} contradicts the deficit $v_n$ uniformly over all such types. Their relative errors therefore exceed $1-\eta$. Summing squared errors over disjoint rectangles proves \eqref{eq:alow}, also after taking the infimum.
+
+Finally $v_n=o(\sqrt n)$. The bivariate central limit theorem applies to the finite alphabet. The limiting Gaussian puts no mass on either boundary line because the marginal variances are positive, even if the covariance is singular. Let $\eta\downarrow0$ to obtain \eqref{eq:joint}.
+\end{proof}
+
+\paragraph{A three-site constant.}
+At $A=0,B=1,C=2$ take the blocks $D_{AB}(4)$, $D_{AC}(4)$ and a simple scalar block with coefficients $(1,1,2)$, in base two. Then $D=2$, $p_i=1/3$, $w_i=(2,4,0)$, $R=2\log3+2$ and $L_i^*=(0,0,1)$. The centered $J$ values are $(0,2,-2)$, so $\Var J=8/3$, $\Var L^*=2/9$ and the covariance is $-2/3$. The correlation is $-\sqrt3/2$. At $B_n=nR$ and $q_n=\max(1,\lfloor n/3\rfloor)$ the limit is
+\[
+ \Prb[U>0,W<0]=\frac14-\frac{\arcsin(-\sqrt3/2)}{2\pi}=\frac5{12}.
+\]
+For the quadrant formula write standardized variables as projections of an isotropic two-dimensional normal onto two unit directions with angle $\arccos\rho$. The desired sector has angle $\arccos\rho$. In this example divisibility is exact for words with third count at least $q_n$. Keeping words with second count no larger than third count and discarding the remaining uncorrected words already attains the limit.
+
+\paragraph{Why this is representation dependent.}
+With base two and $q=1$, compare the primitive integer matrices $I_2$ and
+$M=\left(\begin{smallmatrix}3&4\\-4&3\end{smallmatrix}\right)$.
+As normalized states they are locally orthogonally equivalent since $MM^\top=25I_2$. With $Z=0$ the minimum relative residual norm for $I_2^{\otimes n}$ is one. For $M^{\otimes n}$ there are $2^n$ odd entries and squared norm $50^n$, giving relative norm $5^{-n}$. Even primitive representatives do not cure basis dependence. For base six the correction condition is simultaneous divisibility by $2^q$ and $3^q$. This limited simultaneous statement uses an integer lattice, with no probabilistic model of physical communication noise.

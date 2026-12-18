@@ -1,0 +1,38 @@
+\section{Release curves and the geometry of pairings}\label{sec:release}
+For a pure state of $N$ outgoing modes let $s_k=S(\rho_{1\ldots k})$, with $s_0=s_N=0$. This kinematic model admits sequential emission. At step $k$ use the span of conditional future vectors obtained by expanding the first $k$ modes in a basis. Its dimension is the Schmidt rank $r_k$. Expanding each orthonormal basis vector of the previous span in the next mode gives an isometry into that mode times the new span, since the inner products are preserved. Iteration starts and ends in dimension one. This construction specifies no Hamiltonian or emission time scale.
+
+Fix output positions $x_i$ and a memory site $o$. Let $C_k$ be $\cP$ of the global state with the first $k$ legs at their output positions and all remaining legs grouped at $o$. Any isometric compression of the memory support preserves $C_k$. Moving a $d$-dimensional leg from $x$ to $y$ uses a $d$-wire followed by local contraction. Reversing the move gives
+\begin{equation}\label{eq:move}
+ |C_k-C_{k-1}|\leq \|x_k-o\|\log\dim\mathcal H_k .
+\end{equation}
+Thus $C_0=0$, and $C_N$ can be positive in a pure final state. This curve depends on the reference site and the assignment of output modes. It does not prescribe the entropy of a mixed radiation register.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{square.pdf}
+\caption{Bell products with the same prefix entropy. The memory is at the center of the square. Price is in bit times unit side length. The crossing in I has no tensor at its intersection.}
+\label{fig:square}
+\end{figure}
+
+For a perfect matching $M$ of Bell pairs write $d_{ij}=\|x_i-x_j\|$. By the Schmidt decomposition of each pair and (E),
+\[
+ s_k=\#\{(i,j)\in M:i\leq k<j\},\qquad
+ C_N=\sum_{(i,j)\in M}d_{ij}=\tfrac12\sum_{i<j}d_{ij}I(i:j),
+\]
+where pairs are ordered and $I(i:j)=S_i+S_j-S_{ij}$. Only partners have mutual information, two bits. For $C_k$ replace unreleased positions by $o$. This proves the square calculation including the precise price interpretation. A three-party GHZ bit on an equilateral triangle also happens to satisfy the mutual information formula, but a four-party GHZ bit on the square costs $2$ whereas the pair formula gives $2+\sqrt2$. In general the two quantities differ.
+
+\begin{theorem}[Exactly when prefix data suffice]\label{th:ordered}
+Fix an even $N\ge4$ and any symmetric table $d_{ij}$. The matching cost $\sum_{(i,j)\in M}d_{ij}$ is determined by the prefix curve for every perfect matching if and only if
+\begin{equation}\label{eq:rect}
+ d_{ik}+d_{jl}=d_{il}+d_{jk}\qquad(i<j<k<l).
+\end{equation}
+This is equivalent to $d_{ij}=a_i+b_j$ on the strict upper triangle.
+\end{theorem}
+\begin{proof}
+The pairs $ik,jl$ and $il,jk$ have the same two openings and two closings. Match all other indices identically to prove necessity. Given \eqref{eq:rect}, take $a_i=d_{iN}-d_{1N}$ and $b_j=d_{1j}$ for $i<N$, $j>1$. The identity applied to $1,i,j,N$ gives the representation for interior indices, and the boundary cases hold directly. Now $s_i-s_{i-1}=+1$ identifies an opening and $-1$ a closing. Sum $a_i$ over openings and $b_j$ over closings.
+\end{proof}
+
+Increasing points on a line satisfy this criterion. More generally, for \emph{any} product of shared labels at $x_1<\cdots<x_N$ on a line,
+\begin{equation}\label{eq:area}
+ \cP(Y)=\sum_{k=1}^{N-1}(x_{k+1}-x_k)s_k .
+\end{equation}
+Indeed a label contributes $\log d$ exactly across gaps between its extreme users. For arbitrary pure states one only obtains an immediate upper bound with $\log r_k$ in place of $s_k$: the sequential isometries give a chain network of these bond dimensions. A line laid out in release order therefore imposes a substantial redundancy. In contrast, on a strictly convex cyclic polygon the diagonals of any ordered quadrilateral cross, and strict triangle inequalities at the intersection make their total longer than either opposite-side pairing. Any prefix history with height at least two then permits a swap of different cost. Height at most one forces adjacent pairs.

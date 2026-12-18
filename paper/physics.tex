@@ -1,0 +1,198 @@
+\section{Two cuts of a Haar evaporation trajectory}
+\label{sec:haar}
+In the Page model \cite{page} take a Haar pure state of $N$ qubits in
+a memory and transfer one qubit at a time to the bath. Equivalently,
+scramble a fixed input once with a Haar unitary, then relabel factors.
+Each trajectory uses one vector throughout. With $m=2^{\min(k,N-k)}$
+and $l=2^N/m$, the mean prefix entropy in bits is
+$(\sum_{j=l+1}^{ml}1/j-(m-1)/(2l))/\ln 2$.
+Group the bath and memory at distance one. Almost surely the exact
+price is $\log m$, since rank deficiency is a proper algebraic condition
+and the two-site price is log rank by row and column operations. For
+target fidelity $h$ the one-copy price is $\log\min\{s:\sum_{j\le s}
+p_j\ge h\}$ for decreasing Schmidt probabilities. Indeed the image of
+a rank-$s$ candidate on the first side has dimension at most $s$.
+Projecting the target onto it captures at most the top $s$ eigenvalue
+sum by diagonalizing the reduced state. Normalized truncation attains it.
+These formulas do not require the correlation hypothesis.
+
+\subsection{A joint spectral law}
+For consecutive groups $A,B,C$ with dimensions $a,b,c$ consider prefix
+cuts $A$ and $AB$. By Schmidt decomposition $K_{AB}\psi=K_C\psi$.
+Consequently the covariance is computed by measuring $\rho_A$ and
+$\rho_C$ in the same pure state, on disjoint factors. It is a covariance
+within each sample, distinct from the sample covariance of the two entropies.
+For bounded test functions use the random probability measure
+\[
+ \nu(f\otimes g)=\langle\psi| f(a\rho_A)\otimes 1_B\otimes
+                   g(c\rho_C)|\psi\rangle.
+\]
+Let $b$ be fixed, $a,c\to\infty$ and $a/c\to r\in(0,\infty)$.
+Set $s=r/b$, $t=1/(br)$ and
+$U_j^s(x)=U_j((x-1-s)/(2\sqrt{s}))$, where
+$U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$.
+
+\begin{theorem}[Haar spectral coupling]
+In probability the joint measures converge weakly to a compactly
+supported law whose marginals are shifted semicircles, the laws of
+$1+s+2\sqrt{s}\cos\theta$ and $1+t+2\sqrt{t}\cos\theta$ for
+density $2\sin^2\theta/\pi$ on $[0,\pi]$. Its mixed coefficients are
+\[
+ \lim\nu(U_i^s\otimes U_j^t)=\mathbf1_{\{i=j\}} b^{-i}.
+\]
+In particular, with $h_s=\min(\sqrt{s},1/\sqrt{s})$,
+$A_j(h)=h^j/j-h^{j+2}/(j+2)$ for $j\ge1$, the limit in probability
+of the modular covariance in bits squared is
+\begin{equation}\label{haar}
+ \frac1{(\ln2)^2}\sum_{j\ge1} b^{-j}A_j(h_s) A_j(h_t).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $X_i$ be the $b$ independent $a$ by $c$ slices of the unnormalized
+complex Gaussian vector, with entry variance $1/c$. Write
+$H=b^{-1}\sum_i X_iX_i^*$, $G=(br_c)^{-1}\sum_i X_i^*X_i$ with
+$r_c=a/c$. Write $\tau_A$ for trace divided by $a$, and
+$T=\tau_A(H)$. Normalization yields the Haar vector by radial symmetry.
+Since $c\rho_C=G^{\mathsf T}/T$ and $a\rho_A=H/T$, the desired quantity is
+\[
+ (bT)^{-1}\sum_i\tau_A(f(H/T) X_i g(G/T) X_i^*).
+\]
+Here $T\to1$ in probability by the variance of a sum of independent
+squared moduli. We first use real polynomials and drop $T$ in the
+limit, as justified by the following moment calculation.
+
+For clarity we derive the required Gaussian trace rule. In a normalized
+trace of an alternating word of length $2d$ draw the indices as vertices
+of a polygon alternating between $A$ and $C$. The complex Gaussian
+moment expansion pairs each $X$ with a conjugate of the same color,
+identifying the two row and the two column indices, with weight $1/c$.
+This expansion follows by differentiating the single-entry exponential
+moment $\mathbb E\exp(uX+v\bar X)=\exp(uv/c)$ and multiplying.
+The identified graph is connected with $d$ edges and at most $d+1$
+vertices. A pairing with $v_A,v_C$ free indices contributes
+$a^{v_A-1}c^{v_C-d}$ for an $A$ trace. Only trees survive. A closed walk
+traversing each tree edge twice must return along that edge before
+leaving its descendant subtree, hence gives nested or disjoint pairs.
+Conversely repeatedly removing adjacent paired sides in a noncrossing
+pairing shows that each removed pair frees one vertex, giving a tree.
+For a product of two normalized traces all pairings joining the two
+walks have at most $d+1$ vertices for $d$ total edges, with two trace
+divisors. They contribute $O(1/c)$ altogether at fixed degree. The
+others factor. This proves concentration by applying the argument to
+a trace and its conjugate, and also works with the two sides exchanged.
+
+Here is an explicit representation of the limiting trace rule.
+Use an orthonormal basis of alternating paths starting at $A$ or $C$,
+including empty paths $\Omega_A,\Omega_C$. Let $L_{+i}$ prepend an
+edge $A\to C$ of color $i$ to paths starting at $C$, and $L_{-i}$
+prepend $C\to A$ to paths starting at $A$, giving zero on incompatible
+paths. Adjoint operators remove matching initial edges. Replace
+$X_i$ by $x_i=\sqrt r L_{+i}+L_{-i}^*$. The empty-path expectation
+at the trace origin enumerates exactly the nested pairs by last-in
+first-out cancellation. An excursion from $A$ through a new $C$ vertex
+has weight one and from $C$ through a new $A$ vertex has weight $r$,
+the factors of the tree index count above. Write $H,G$ also for the
+resulting path operators with $r_c$ replaced by $r$.
+
+To compute the $H$ marginal, let $v_n$ be the normalized sum of all
+paths of $n$ consecutive pairs $(+i,-i)$ with the color independently
+chosen in each pair, starting at $A$. Thus $v_0=\Omega_A$. Multiplication
+gives
+\[
+ H v_0=v_0+\sqrt{s}v_1,\qquad
+ H v_n=\sqrt{s}v_{n+1}+(1+s)v_n+\sqrt{s}v_{n-1}\quad(n\ge1).
+\]
+Indeed the two creations add a pair, mixed terms keep the path with
+coefficients $1,r/b$, and two removals delete the first pair. For
+the vacuum the initial-edge projection is zero. With
+$w_n=v_n+\sqrt{s}v_{n+1}$ this implies $U_n^s(H)H v_0=w_n$
+by the three-term recurrence. Thus $\langle v_0,U_n^s(H)H v_0\rangle
+=\mathbf1_{\{n=0\}}$. This is the $H$ marginal under the state weight,
+and sine orthogonality identifies the asserted semicircle.
+For $G$ exchange the sides and use $x_i^*/\sqrt r$ as slices, giving
+parameter $t$.
+
+For fixed color $i$ consider the two families
+\[
+ x_i^* U_n^s(H)\Omega_A,\qquad U_n^t(G)x_i^*\Omega_A .
+\]
+Each vector has norm one. For the first family average the squared
+norm over colors, use color symmetry and the $H$ marginal.
+For the second family apply rectangular trace cyclicity before taking
+limits, using $(1/b)\sum_i\tau_A(X_i g(G)X_i^*)=\tau_C(G g(G))$.
+The marginal polynomial norm is one by sine orthogonality.
+The longest paths in either vector have length $2n+1$. Only the
+leading polynomial term and all creations contribute there.
+The first family gives $(-i)$ followed by $n$ pairs $(+j,-j)$.
+The second gives $n$ pairs $(-j,+j)$ followed by $(-i)$.
+Each of the $b^n$ paths in either case has coefficient $b^{-n/2}$,
+using the leading coefficients $s^{-n/2}$ and $t^{-n/2}$, respectively.
+They exhaust the norm, so there are no shorter terms. The two lists
+intersect only in the all-$i$ path at equal degree, and are disjoint
+at unequal degree. Their inner product proves the mixed formula.
+
+For completeness, the polynomial limits imply weak convergence.
+From any subsequence extract a further one with almost sure convergence
+of the countable monomial moments. First moments give tightness, higher
+ones give uniform integrability of each fixed monomial. Every limit
+has the stated compact marginals by moment determinacy on a bounded
+interval (even moments exclude larger support). Polynomials then
+determine the joint law by uniform approximation. This proves the
+claimed convergence in probability. Logarithms need care at zero.
+For $x=a\lambda$, the marginal mass at a given eigenvalue counted
+once is $x/a$, so the contribution to the second log moment below
+$\delta$ is at most $\sup_{0<x<\delta}x\ln^2x$. Zero eigenvalues have
+zero mass. Above $M$ use $\sup_{x>M}(\ln^2x)/x$ times the first
+moment. Cauchy--Schwarz now permits log products by truncation.
+
+Finally the nonconstant sine-basis coefficients of
+$\ln(1+s+2\sqrt s\cos\theta)$ are $(-1)^{j+1} A_j(h_s)$:
+expand $2\operatorname{Re}\ln(1+h_se^{i\theta})$ up to a constant
+and use $2\sin\theta\sin((j+1)\theta)=\cos(j\theta)-\cos((j+2)\theta)$.
+At $h_s=1$ take the limit in squared mean by domination near $\pi$
+by a constant times $1+|\ln(\pi-\theta)|^2$ for the squared log.
+Centering drops the constant. Polynomial approximation in the two
+marginal $L^2$ spaces and Cauchy--Schwarz finish the proof.
+\end{proof}
+
+\paragraph{Consequences and checks.}
+For any two centered square-integrable spectral probes the limiting
+absolute correlation is at most $1/b$ by the diagonal coefficients.
+Linear probes attain it. For one cut, $b=1$ gives capacity by identifying
+complementary spectra. At balance the capacity is
+$(\pi^2/3-11/4)/(\ln2)^2$, by summing $(1/j-1/(j+2))^2$.
+The Fisher information of the normalized escort family
+$p_i^\alpha/\sum_j p_j^\alpha$ at $\alpha=1$ is the capacity times
+$(\ln2)^2$, by differentiating the log likelihood. It is a parameter
+metric at each emission step, not a derivative in physical time.
+
+For cuts $k-1,k$ use $a=2^{k-1}, b=2, c=2^{N-k}$.
+At $k=N/2$ the limiting covariance from (\ref{haar}) is $0.33360728$,
+and reflection gives the same value at $k=N/2+1$. More generally for
+a fixed gap of $d$ qubits $b=2^d$, so the correlation bound decays
+as $2^{-d}$ in the fixed-offset limit. This is a model prediction.
+It requires neither sector structure nor a tensor-price conjecture.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/emission.png}\\
+\small Figure 1. Complex Gaussian sampling with one vector per trajectory.
+Capacity and covariance are in bits squared. Bars show twice the sample
+standard error. The adjacent pair is plotted at its midpoint in panel D.
+\end{center}
+\begin{center}
+\begin{tabular}{rrrrrr}
+$N$ & draws & entropy & Page mean & capacity & adjacent covariance\\ \hline
+8 &120&3.27892&3.28194&1.11858&0.33440\\
+10&80&4.28130&4.27947&1.11870&0.33069\\
+12&36&5.27611&5.27886&1.13072&0.34132\\
+14&12&6.27980&6.27870&1.12419&0.33771
+\end{tabular}
+\end{center}
+At halfway for $N=14$ the exact price is 7, the mean 90 percent
+price is 6.04256, and mean Fisher information is 0.54012.
+The standard error of the adjacent covariance is 0.00272.
+We used the real symmetric doubling of complex Gram matrices and
+applied each centered matrix logarithm back to the same vector.
+All 2,608 cut records pass the covariance Cauchy--Schwarz bound
+to $10^{-10}$ absolute slack in the squared inequality. These finite
+checks are not evidence of a separate gravitational phase transition.

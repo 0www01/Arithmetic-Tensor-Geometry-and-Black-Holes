@@ -1,0 +1,137 @@
+\section{The arithmetic limit revisited}
+Here we use the finite inequality (M) of \cite{atg}, Theorem 8.1
+assuming the modular flat of Theorem 5.8. The proof below also gives a
+rate for the convergence in the original fixed-threshold example.
+Use a fixed even radix $a\ge2$. For a standard integer product target
+$Y$ with all nontrivial label supports $I$ satisfying
+$\sum_{s\in I}\|s-o\|=\Delta(I)$ at one common point $o$, every tensor
+of its format costs at most $w=w(Y)$ by distributing its local indices
+from $o$. Use minimal legs. Require the same equality on the entire
+set for the type register. Under these conditions (M) for
+$Y=Z+G+L$, $Z\in a^{-b}\mathbb Z$, $G\in a^q\mathbb Z$ entrywise,
+$b\ge0,q\ge1$ integers, reads
+\[
+ (t-\alpha)(w-P(Z))\le D H(t-\alpha,\alpha,1-t),\qquad
+ t=q/(b+q),\quad \alpha=\log(1+3\|L\|/\|Y\|)<t .
+\]
+All norms here are Frobenius. The gathering hypothesis removes the
+two excess terms of the preprint.
+
+\begin{theorem}[Quantitative arithmetic comparison]
+Use $T=\bigoplus_i c_iY_i$ with nonzero signed integers $c_i$, full
+local flags and the common point just specified. Put $p_i\propto
+c_i^2\|Y_i\|^2$, $J_i=w_i-D\log p_i$ and $A_i=\log_a|c_i|$.
+Let $E$ be the infimal squared relative residual for $T^{\otimes n}$
+with $P(Z)\le B$ and the above grids, allowing $Z=0$.
+For any fixed $d>0$ and polynomial upper bound on $b$ there is
+$C_d$ such that with $v=C_d\log(n+1)$, uniformly for $B\ge0,q\ge1$
+and large $n$,
+\[
+\begin{split}
+ E&\le \Pr[J^{(n)}> B,\ A^{(n)}<q+v]+O(n^{-d}),\\
+ E&\ge \Pr[J^{(n)}> B+2v,\ A^{(n)}\le q-v]-O(n^{-d}).
+\end{split}
+\]
+Consequently for positive marginal variances,
+$B=n\mathbb E J+z\sqrt n$, $q=n\mathbb E A+s\sqrt n+O(1)$,
+the limit is $\Pr(U>z,W<s)$ for the centered normal with covariance
+of $(J,A)$. The error is $O((\log n)/\sqrt n)$.
+\end{theorem}
+\begin{proof}
+Retain all low-$J$ words as $Z$. Their total exponential price is
+$\sum 2^{w_{\rm word}/D}\le2^{B/D}\sum p_{\rm word}$.
+For remaining high-$A$ words round entries to the nearest multiple of
+$a^q$ in $G$, giving squared relative loss at most $a^{-2v}/4$ there.
+
+For the lower bound first consider a standard product $Y$. Adapt
+the amplification in \cite{feng}. If the relative residual is at most
+$1-\eta$ with $\eta=n^{-d}/2$, take $k=\lceil n^{d+2}\rceil$ and
+$U_0=Y-G$. Set
+\[
+ G'=Y^{\otimes k}-U_0^{\otimes k},\quad
+ Z'=U_0^{\otimes k}-L^{\otimes k},\quad L'=L^{\otimes k}.
+\]
+Integrality preserves the modulus and the new denominator exponent
+is $kb$. Neither candidate can vanish because the target's unit entries
+are distance one from the modulus grid. Telescoping $Z'$ introduces
+one factor $Z$ per term, so
+$P(Z')\le(k-1)w+P(Z)+D\log k$ by gathering.
+Now $t'=q/(kb+q)$ is at least inverse polynomial, whereas
+$\alpha'\le\log(1+3\exp(-k\eta))\le t'/2$ eventually.
+The ternary entropy is at most
+$H_2(t')+t'\le t'(\log(1/t')+\log e+1)$. Thus (M) gives
+$w-P(Z)=O_d(\log(n+1))$ uniformly in the label sizes.
+
+For each word type of mass $p_\tau\ge2^{-v/D}$ in the lower event,
+its standard unit-entry target before multiplying by the word coefficient
+$c$ has cost $J_\tau+D\log p_\tau>B+v$. Restrict locally to the
+full type rectangle, retaining mismatched words. The reindexing is by
+permutations, hence preserves both grids. If the relative residual
+there were at most $1-n^{-d}$, multiply by
+$a^{-r}\operatorname{round}(a^r/c)$ with
+$r=\lceil\log_a|c|\rceil+\lceil v/2\rceil$. This gives a residual
+relative to the unit-entry target at most $1-n^{-d}+a^{-v/2}$
+and grid exponents $b+r,q-r$, with $q-r\ge1$.
+For large $n$, $r\le n(1+\max_i A_i)$, so the polynomial bound
+in the amplification can be chosen independently of $C_d$.
+Choose $C_d$ large enough to contradict the logarithmic deficit and
+make the mass of excluded types, at most $(n+1)^{\#i}2^{-v/D}$,
+$O(n^{-d})$. Disjoint rectangles allow squared errors to be added.
+
+Finally use $d=1$ and the Berry--Esseen inequality for convex sets
+in fixed dimension \cite{bentkus} after whitening on the covariance
+range. The draws are iid, bounded, and have identity covariance there.
+In rank one the event is an interval and the univariate bound suffices.
+Moving either boundary by $O(v/\sqrt n)$ costs that order since both
+one-dimensional Gaussian densities are bounded.
+\end{proof}
+In the collinear example of \cite{one} the letters have costs $2,4,0$
+and amplitudes $1,1,2$ with squared norms of the unscaled blocks
+$4,4,1$. Thus $p$ is uniform and the centered pair is
+$(0,-1/3),(2,-1/3),(-2,2/3)$. Its correlation is $-\sqrt3/2$,
+so at zero shifts the angular probability is
+$\arccos(-\sqrt3/2)/(2\pi)=5/12$.
+The new estimate controls convergence without a numerical constant.
+It does not assert a particular sign of the finite-size correction.
+
+\paragraph{Correction to the supplied numerical realization.}
+The original dense routine uses shape $(9,5,5)$ with the scalar at
+zero-based index $(8,4,0)$. Its $B$ and $C$ coordinates reuse spectator
+vectors of the other branches. This is a local image of the full direct
+sum, so the local flag converse cannot simply be applied to it. The $A$
+coordinate still separates the entries, preserving the tested divisibility
+counts. Our corrected array has shape $(9,6,6)$ with the scalar at
+$(8,5,5)$. All twenty dense residuals agree with the old counts. These
+counts test one choice of approximant, not the optimum over all candidates.
+
+\paragraph{A restriction on gathering.}
+In the plane a saturated full support has at most three distinct
+points. Indeed, for every direction the range of the projections about
+$o$ is bounded by the sum of their absolute values. Equality in
+expectation forces equality in every direction by continuity. Two
+nonzero displacement vectors which are not antiparallel admit a common
+strictly positive projection, giving strict inequality. Thus there are
+at most two nonzero displacements, necessarily opposite. Conversely
+a segment containing $o$ with just its endpoints and possibly $o$
+works for every nonsingleton subset of these points. This sharply
+limits the reach of the common-point assumption.
+
+\section{Scope and priority}
+In the flat-block case the exponent computation specializes to the
+usual source coding optimization when all $w_i=0$ \cite{source}.
+The absolute single-cut capacity and its peak are already studied
+\cite{cap,ok}. The Gaussian pairing method is related to the joint
+marginal literature \cite{marg}. After standardization the two-variable
+kernel is a classical Chebyshev Poisson kernel \cite{sz}. The candidate
+contribution is the identification of its parameter in the
+state-weighted two-cut measurement and the resulting covariance.
+The proof of that law uses no arithmetic tensor input. Its finite
+verification enumerated all Gaussian matchings for 36 monomials of
+total degree at most seven at nine dimension choices, retaining the
+leading terms. All 324 rational checks agreed. This is not a proof
+of scientific priority. No claim is made for a gravitational time
+shift, an island saddle, or a decoder. The placement in the Page
+calculation uses two sites in Figure 1 and distributed sites in Figure 2.
+No general multipartite price oracle was used. The text, derivations,
+programs and self-review were produced
+by an AI assistant. There was no external referee or formal verification.

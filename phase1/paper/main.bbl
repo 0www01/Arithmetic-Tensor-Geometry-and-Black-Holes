@@ -1,0 +1,289 @@
+\begin{thebibliography}{10}
+
+\bibitem{atg}
+{OpenAI}.
+\newblock {Arithmetic tensor geometry}, 2026.
+\newblock
+  \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{OpenAI
+  Math preprint}, December 11 edition.
+
+\bibitem{feng}
+Pengbin Feng.
+\newblock {Arithmetic Tensor Geometry and the Cost of Sharing Information},
+  2026.
+\newblock \href{https://arxiv.org/abs/2612.21913}{arXiv:2612.21913}.
+
+\bibitem{hawking}
+S.~W. Hawking.
+\newblock Particle creation by black holes.
+\newblock {\em Communications in Mathematical Physics}, 43:199--220, 1975.
+\newblock \href{https://doi.org/10.1007/BF02345020}{doi:10.1007/BF02345020}.
+
+\bibitem{loss}
+S.~W. Hawking.
+\newblock Breakdown of predictability in gravitational collapse.
+\newblock {\em Physical Review D}, 14:2460--2473, 1976.
+\newblock
+  \href{https://doi.org/10.1103/PhysRevD.14.2460}{doi:10.1103/PhysRevD.14.2460}.
+
+\bibitem{page}
+Don~N. Page.
+\newblock {Average Entropy of a Subsystem}, 1993.
+\newblock \href{https://arxiv.org/abs/gr-qc/9305007}{arXiv:gr-qc/9305007}.
+
+\bibitem{sen}
+Siddhartha Sen.
+\newblock {Average Entropy of a Subsystem}, 1996.
+\newblock \href{https://arxiv.org/abs/hep-th/9601132}{arXiv:hep-th/9601132}.
+
+\bibitem{pageinfo}
+Don~N. Page.
+\newblock {Information in Black Hole Radiation}, 1993.
+\newblock \href{https://arxiv.org/abs/hep-th/9306083}{arXiv:hep-th/9306083}.
+
+\bibitem{amps}
+Ahmed Almheiri, Donald Marolf, Joseph Polchinski, and James Sully.
+\newblock {Black Holes: Complementarity or Firewalls?}, 2012.
+\newblock \href{https://arxiv.org/abs/1207.3123}{arXiv:1207.3123}.
+
+\bibitem{hp}
+Patrick Hayden and John Preskill.
+\newblock {Black holes as mirrors: quantum information in random subsystems},
+  2007.
+\newblock \href{https://arxiv.org/abs/0708.4025}{arXiv:0708.4025}.
+
+\bibitem{hooft}
+G.~{'t Hooft}.
+\newblock {Dimensional Reduction in Quantum Gravity}, 1993.
+\newblock \href{https://arxiv.org/abs/gr-qc/9310026}{arXiv:gr-qc/9310026}.
+
+\bibitem{suss}
+L.~Susskind.
+\newblock {The World as a Hologram}, 1994.
+\newblock \href{https://arxiv.org/abs/hep-th/9409089}{arXiv:hep-th/9409089}.
+
+\bibitem{mal}
+Juan~M. Maldacena.
+\newblock {The Large N Limit of Superconformal Field Theories and
+  Supergravity}, 1997.
+\newblock \href{https://arxiv.org/abs/hep-th/9711200}{arXiv:hep-th/9711200}.
+
+\bibitem{rt}
+Shinsei Ryu and Tadashi Takayanagi.
+\newblock {Holographic Derivation of Entanglement Entropy from AdS/CFT}, 2006.
+\newblock \href{https://arxiv.org/abs/hep-th/0603001}{arXiv:hep-th/0603001}.
+
+\bibitem{hrt}
+Veronika~E. Hubeny, Mukund Rangamani, and Tadashi Takayanagi.
+\newblock {A Covariant Holographic Entanglement Entropy Proposal}, 2007.
+\newblock \href{https://arxiv.org/abs/0705.0016}{arXiv:0705.0016}.
+
+\bibitem{qes}
+Netta Engelhardt and Aron~C. Wall.
+\newblock {Quantum Extremal Surfaces: Holographic Entanglement Entropy beyond
+  the Classical Regime}, 2014.
+\newblock \href{https://arxiv.org/abs/1408.3203}{arXiv:1408.3203}.
+
+\bibitem{pen}
+Geoffrey Penington.
+\newblock {Entanglement Wedge Reconstruction and the Information Paradox},
+  2019.
+\newblock \href{https://arxiv.org/abs/1905.08255}{arXiv:1905.08255}.
+
+\bibitem{aem}
+Ahmed Almheiri, Netta Engelhardt, Donald Marolf, and Henry Maxfield.
+\newblock {The entropy of bulk quantum fields and the entanglement wedge of an
+  evaporating black hole}, 2019.
+\newblock \href{https://arxiv.org/abs/1905.08762}{arXiv:1905.08762}.
+
+\bibitem{island}
+Ahmed Almheiri, Raghu Mahajan, Juan Maldacena, and Ying Zhao.
+\newblock {The Page curve of Hawking radiation from semiclassical geometry},
+  2019.
+\newblock \href{https://arxiv.org/abs/1908.10996}{arXiv:1908.10996}.
+
+\bibitem{pssy}
+Geoff Penington, Stephen~H. Shenker, Douglas Stanford, and Zhenbin Yang.
+\newblock {Replica wormholes and the black hole interior}, 2019.
+\newblock \href{https://arxiv.org/abs/1911.11977}{arXiv:1911.11977}.
+
+\bibitem{rep}
+Ahmed Almheiri, Thomas Hartman, Juan Maldacena, Edgar Shaghoulian, and
+  Amirhossein Tajdini.
+\newblock {Replica Wormholes and the Entropy of Hawking Radiation}, 2019.
+\newblock \href{https://arxiv.org/abs/1911.12333}{arXiv:1911.12333}.
+
+\bibitem{akers}
+Chris Akers and Geoff Penington.
+\newblock {Leading order corrections to the quantum extremal surface
+  prescription}, 2020.
+\newblock \href{https://arxiv.org/abs/2008.03319}{arXiv:2008.03319}.
+
+\bibitem{cap2}
+Kohki Kawabata, Tatsuma Nishioka, Yoshitaka Okuyama, and Kento Watanabe.
+\newblock {Probing Hawking radiation through capacity of entanglement}, 2021.
+\newblock \href{https://arxiv.org/abs/2102.02425}{arXiv:2102.02425}.
+
+\bibitem{cap}
+Kohki Kawabata, Tatsuma Nishioka, Yoshitaka Okuyama, and Kento Watanabe.
+\newblock {Replica wormholes and capacity of entanglement}, 2021.
+\newblock \href{https://arxiv.org/abs/2105.08396}{arXiv:2105.08396}.
+
+\bibitem{multi}
+Norihiro Iizuka, Simon Lin, and Mitsuhiro Nishida.
+\newblock {Black Hole Multi-Entropy Curves}, 2024.
+\newblock \href{https://arxiv.org/abs/2412.07549}{arXiv:2412.07549}.
+
+\bibitem{happy}
+Fernando Pastawski, Beni Yoshida, Daniel Harlow, and John Preskill.
+\newblock {Holographic quantum error-correcting codes: Toy models for the
+  bulk/boundary correspondence}, 2015.
+\newblock \href{https://arxiv.org/abs/1503.06237}{arXiv:1503.06237}.
+
+\bibitem{random}
+Patrick Hayden, Sepehr Nezami, Xiao-Liang Qi, Nathaniel Thomas, Michael Walter,
+  and Zhao Yang.
+\newblock {Holographic duality from random tensor networks}, 2016.
+\newblock \href{https://arxiv.org/abs/1601.01694}{arXiv:1601.01694}.
+
+\bibitem{czech}
+Bartlomiej Czech, Lampros Lamprou, Samuel McCandlish, and James Sully.
+\newblock {Integral Geometry and Holography}, 2015.
+\newblock \href{https://arxiv.org/abs/1505.05515}{arXiv:1505.05515}.
+
+\bibitem{hh}
+Daniel Harlow and Patrick Hayden.
+\newblock {Quantum Computation vs. Firewalls}, 2013.
+\newblock \href{https://arxiv.org/abs/1301.4504}{arXiv:1301.4504}.
+
+\bibitem{python}
+Adam~R. Brown, Hrant Gharibyan, Geoff Penington, and Leonard Susskind.
+\newblock {The Python's Lunch: geometric obstructions to decoding Hawking
+  radiation}, 2019.
+\newblock \href{https://arxiv.org/abs/1912.00228}{arXiv:1912.00228}.
+
+\bibitem{strassen}
+Volker Strassen.
+\newblock The asymptotic spectrum of tensors.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  384:102--152, 1988.
+\newblock
+  \href{https://doi.org/10.1515/crll.1988.384.102}{doi:10.1515/crll.1988.384.102}.
+
+\bibitem{cvz}
+Matthias Christandl, P{\'e}ter Vrana, and Jeroen Zuiddam.
+\newblock {Universal points in the asymptotic spectrum of tensors}, 2017.
+\newblock \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+
+\bibitem{jv}
+Asger~Kj{\ae}rulff Jensen and P{\'e}ter Vrana.
+\newblock {The asymptotic spectrum of LOCC transformations}, 2018.
+\newblock \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
+
+\bibitem{bennett}
+Charles~H. Bennett, Sandu Popescu, Daniel Rohrlich, John~A. Smolin, and
+  Ashish~V. Thapliyal.
+\newblock {Exact and Asymptotic Measures of Multipartite Pure State
+  Entanglement}, 1999.
+\newblock
+  \href{https://arxiv.org/abs/quant-ph/9908073}{arXiv:quant-ph/9908073}.
+
+\bibitem{etg}
+{OpenAI}.
+\newblock {Euclidean geometry in the asymptotic spectrum of tensors}, 2026.
+\newblock
+  \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI
+  Math preprint}, November 24 edition.
+
+\bibitem{concentrate}
+Charles~H. Bennett, Herbert~J. Bernstein, Sandu Popescu, and Benjamin
+  Schumacher.
+\newblock {Concentrating Partial Entanglement by Local Operations}, 1995.
+\newblock
+  \href{https://arxiv.org/abs/quant-ph/9511030}{arXiv:quant-ph/9511030}.
+
+\bibitem{datta}
+Nilanjana Datta and Felix Leditzky.
+\newblock {Second-order asymptotics for source coding, dense coding and
+  pure-state entanglement conversions}, 2014.
+\newblock \href{https://arxiv.org/abs/1403.2543}{arXiv:1403.2543}.
+
+\bibitem{collins}
+Benoit Collins.
+\newblock {The Failure of Simultaneous Quantum Typicality}, 2026.
+\newblock \href{https://arxiv.org/abs/2609.25726}{arXiv:2609.25726}.
+
+\bibitem{zhou}
+Huanyi Zhou.
+\newblock {Asymptotic Spectral Geometry and the Complexity of Tensors}, 2026.
+\newblock \href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525}.
+
+\bibitem{diao}
+ZiBo Diao.
+\newblock {The Tensor Spectrum of Stabilizer States and the Failure of
+  Cancellation}, 2026.
+\newblock \href{https://hexagonmath.org/pdf/2612.01744v1}{Hexagon
+  2612.01744v1}, preprint.
+
+\bibitem{diao2}
+ZiBo Diao.
+\newblock {Gaussian Cuts for Finite Group Codes and a Sixteen-Party
+  Separation}, 2026.
+\newblock \href{https://hexagonmath.org/pdf/2612.01834v1}{Hexagon
+  2612.01834v1}, preprint.
+
+\bibitem{heddon}
+Chris Heddon.
+\newblock {Exact Direct-Sum Defects, Multiplicity Saturation, and Six-Party AME
+  Separation for the Planar Cut-Rank Integral on the Regular Hexagon}, 2026.
+\newblock \href{https://hexagonmath.org/pdf/2612.03107v1}{Hexagon
+  2612.03107v1}, preprint.
+
+\bibitem{zhan}
+Xiarui Zhan.
+\newblock {Sharp link-dimension thresholds for coherent routing of quantum
+  erasure codes}, 2026.
+\newblock \href{https://hexagonmath.org/pdf/2612.02102v1}{Hexagon
+  2612.02102v1}, preprint.
+
+\bibitem{pad}
+Steven~S. Gubser, Johannes Knaute, Sarthak Parikh, Andreas Samberg, and Przemek
+  Witaszczyk.
+\newblock {$p$-adic AdS/CFT}, 2016.
+\newblock \href{https://arxiv.org/abs/1605.01061}{arXiv:1605.01061}.
+
+\bibitem{pad2}
+Matthew Heydeman, Matilde Marcolli, Ingmar Saberi, and Bogdan Stoica.
+\newblock {Tensor networks, $p$-adic fields, and algebraic curves: arithmetic
+  and the AdS$_3$/CFT$_2$ correspondence}, 2016.
+\newblock \href{https://arxiv.org/abs/1605.07639}{arXiv:1605.07639}.
+
+\bibitem{pad3}
+Matthew Heydeman, Matilde Marcolli, Sarthak Parikh, and Ingmar Saberi.
+\newblock {Nonarchimedean Holographic Entropy from Networks of Perfect
+  Tensors}, 2018.
+\newblock \href{https://arxiv.org/abs/1812.04057}{arXiv:1812.04057}.
+
+\bibitem{adelic}
+{OpenAI}.
+\newblock {Adelic comparison for tensors and Hodge filtrations}, 2026.
+\newblock
+  \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{OpenAI
+  Math preprint}, December 11 edition.
+
+\bibitem{sim}
+{OpenAI}.
+\newblock {Simultaneous adelic comparison and arithmetic tensor geometry},
+  2026.
+\newblock
+  \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{OpenAI
+  Math preprint}, December 14 edition.
+
+\bibitem{revised}
+{OpenAI with community contributions}.
+\newblock Euclidean geometry in the asymptotic spectrum of tensors, 2026.
+\newblock
+  \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/}{Community
+  revision and change log}, December 10.
+
+\end{thebibliography}

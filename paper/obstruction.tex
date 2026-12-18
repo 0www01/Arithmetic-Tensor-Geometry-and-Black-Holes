@@ -1,0 +1,20 @@
+\section{Failure at the third moment}
+Take $A,B,C$ at $0,1,2$ and use
+$|\psi\rangle=|u\rangle_{AB_1}|\Phi_2\rangle_{B_2C}$,
+$u=\sqrt p|00\rangle+\sqrt{1-p}|11\rangle$, $0<p<1$, $p\ne1/2$.
+On the span of $|ii\rangle|\Phi_2\rangle$, put
+$L=\operatorname{diag}(-\log p,-\log(1-p))$ and $Q=|u\rangle\langle u|$.
+Both orientations of the first gap give $L$ on this span. At the
+second gap the $C$ orientation gives identity, while the $AB$ orientation
+gives $Q$ because of the prescribed zero extension. Thus
+$K=L+(\mathbf1+Q)/2$ there. Meanwhile the recursive information has
+the law of $L+\mathbf1$ in $u$. Since $Ku=(L+\mathbf1)u$, the first two
+moments agree, but
+\[
+ \langle K^3\rangle-\mathbb E J^3
+ =-\tfrac12\|(\mathbf1-Q)Lu\|^2
+ =-\tfrac12p(1-p)\log^2((1-p)/p)<0 .
+\]
+This refutes extension of the spectral-law claim with precisely this
+kernel convention. The covariance law is unaffected. Picking just the
+singleton representatives of both cuts changes the third moment.

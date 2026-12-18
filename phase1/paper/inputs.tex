@@ -1,0 +1,51 @@
+\section{Prices and the two external inequalities}\label{sec:math}
+All unspecified logarithms are binary. Let $S$ be a finite set of at least two distinct sites in a Euclidean plane. A tensor has one finite-dimensional complex factor per site. Co-located legs are grouped. Write $X\leq Y$ if $X=(\bigotimes_{s\in S}L_s)Y$ for linear maps over the coefficient field. Products group factors site by site. Direct sums have separate blocks at \emph{every} site. Nonzero rescaling and local invertible changes are reversible restrictions. A filtered branch may be arbitrarily unlikely.
+
+For nonempty $I\subseteq S$ write $D_I(d)=\sum_{j=1}^d\bigotimes_{s\in I}e_j$, with unit legs elsewhere. Put
+\[
+ \Delta(I)=\frac{\sqrt{2\pi}}2\,\E_g
+ \big[\max_{x\in I}g\cdot x-\min_{x\in I}g\cdot x\big],\qquad
+ g\sim N(0,\Id),\qquad D=\Delta(S).
+\]
+A segment gives its length, a point zero and a planar polygon half its perimeter. Indeed the total variation of the projection around a convex polygon is twice the projected range, and $\E|g\cdot v|=\sqrt{2/\pi}\|v\|$.
+
+\paragraph{Euclidean input (E).}
+By \cite[Theorems 1.1, 5.3, 6.1]{etg}, over any field there exist compatible prices on finite configurations in a real Hilbert space. On the whole plane take any compatible ordinary system calibrated to Euclidean wires. Its price at $S$ is $H=D\log\varphi_S$, where $\varphi_S$ is a restriction-monotone semiring homomorphism preserving zero and one. Thus $H(0)=-\infty$, $H$ adds under tensor product and
+\begin{equation}\label{eq:sum}
+ 2^{H(X\oplus Y)/D}=2^{H(X)/D}+2^{H(Y)/D},\qquad
+ H(D_I(d))=\Delta(I)\log d .
+\end{equation}
+Trivial legs preserve the price. Full-flat compatibility matters for the second identity. The diagonal law does not assert uniqueness on every tensor. Write $\cP$ for the pointwise supremum of ordinary compatible \emph{complex} systems on the plane at the specified sites, as in \cite{atg}. It is subadditive on products, satisfies $\cP(X^{\otimes n})=n\cP(X)$, and
+\[
+ \cP\Big(\sum_{j=1}^m X_j\Big)\leq \max_j\cP(X_j)+D\log m .
+\]
+Indeed the sum is a restriction of a direct sum. We use exact direct-sum equalities for $\cP$ only when block values agree across systems. Selecting a nonzero entry shows $\cP(X)\geq0$ for $X\ne0$.
+
+\paragraph{What is being priced.}
+For $Y=\bigotimes_e D_{I_e}(d_e)$ put $w(Y)=\sum_e\Delta(I_e)\log d_e$. Then $\cP(Y)=w(Y)$, also after normalization. If pair wires produce $X$ by restriction, their total weighted length is at least $\cP(X)$. One can define an asymptotic exact wire cost by the infimum of per-copy lengths of such implementations of $X^{\otimes n}$. Equality with the spectral price does not follow. Tensor rank is the least global diagonal size supplying a tensor, and asymptotic rank is the limit of the $n$th roots of ranks of powers. Neither definition includes a detector placement.
+
+For two sites distance $a$ apart, row and column reduction give $H=a\log\rank X$. The state $\sqrt{1-\epsilon}\ket{00}+\sqrt\epsilon\ket{11}$ costs $a$ for every $0<\epsilon<1$ while its entropy tends to zero as $\epsilon\downarrow0$. Exact price is discontinuous even on normalized states. It is a scalar functional of a placed tensor, with no claim of being a distance between states.
+
+\paragraph{Correlation input (C).}
+For the above $Y$ in its standard format and any nonzero complex $X$ of that format, the ATG correlation theorem \cite[Theorems 5.8 and 8.3]{atg} gives
+\begin{equation}\label{eq:cor}
+ \frac{|\langle X,Y\rangle|^2}{\|X\|_F^2\|Y\|_F^2}
+ \leq \min\{1,2^{(\cP(X)-w(Y))/D}\}.
+\end{equation}
+This includes zero overlap by inspection. Locally isometric embeddings of the target are allowed by pulling $X$ back through the adjoints, which contract the norm. In the ATG proof a signed permutation average projects onto the target line. Taking powers and using a norm-error comparison controls the price of an empirical average. The supremum is important here.
+
+\paragraph{Arithmetic input (M).}
+The planar specialization of \cite[Theorems 5.8 and 8.1]{atg} allows
+$Y=Z+G+L$, with $Z$ entrywise in $2^{-b}\Z$, $G$ in $2^q\Z$, $b\geq0$ and $q\geq1$ integers. Define
+\[
+ \alpha=\log(1+3\|L\|_F/\|Y\|_F),\quad \beta=b/(b+q),\quad
+ \theta=1-\alpha-\beta .
+\]
+For $\theta>0$, with $h$ the Shannon entropy,
+\begin{equation}\label{eq:mod}
+ \theta(w-\cP(Z))\leq \alpha K_L+\beta K_G+D h(\theta,\alpha,\beta),
+ \qquad K_U=\max(0,\cP(U)-w),\quad w=w(Y).
+\end{equation}
+Here $K_0=0$. Both excesses vanish if all labels can be gathered at one point at cost $w$, a condition made precise in Section~\ref{sec:arith}. The general ATG per-copy corollary assumes vanishing relative error and $b_n/q_n\to0$ for a fixed product target. We need the sharper finite inequality \eqref{eq:mod}.
+
+The modular preorder in ATG has different quantifiers. For every fixed positive integer $c$ and $\epsilon>0$, sufficiently large powers must admit restrictions of at most $2^{\epsilon n}$ direct copies of the source power, with dyadic maps of logarithmic height $O(n)$, a $2^{cn}\Z$ term and entrywise residual at most $2^{-cn}$. The Euclidean proof constructs flats through geodesic extension, a crossing inequality and dimension induction by network compression. ATG reworks the induction with controlled precision and uses repeated contractions and boundary estimates for the two errors. These steps are external dependencies.

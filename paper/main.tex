@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,graphicx}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.12in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newenvironment{proof}{\par\noindent\textit{Proof.} }{\hfill$\square$\par}
+\title{\bfseries Second-order tensor prices on a line\\[5pt]
+\large Wire budgets, invisible moments and the joint spectra of Haar cuts}
+\author{AI-assisted research draft, phase II\\\small No named authors or institutional affiliations}
+\date{18 December 2026 \quad Unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary multipartite pure states on a line we prove a normal
+approximation for the Euclidean spectral budget using ordinary price
+axioms alone. The variance includes modular cross terms. Fixed pair
+wires instead require a multivariate Gaussian box and can cost strictly
+more at second order. Two tripartite states can have identical spectra on every cut, identical
+modular covariance matrices and identical ordered modular moments up to
+any prescribed finite order, yet different exact Euclidean tensor prices.
+We show that the difference also appears in optimal fidelity exponents
+on both sides of the common rate. Our proof identifies a generating
+function recoverable from a local segment of the exponent curve.
+We extend the normal approximation to nested direct sums with overlapping
+supports and show that a third modular moment already fails to reproduce
+the classical information variable. Independently of the price hypotheses,
+we prove a state-weighted joint spectral limit for nested cuts of a Haar
+state. Standardized Chebyshev modes of degree $j$ have limiting correlation
+$b^{-j}$ for an intervening system of dimension $b$. This gives a convergent
+series for the modular covariance, including at a balanced cut.
+\end{abstract}
+
+\section{The approximation problem}
+The question is whether ordinary bipartite entanglement measurements
+determine the resources needed to approximate a placed tensor. We use the
+price of the candidate itself. Postselection probability, gate count,
+communication protocols and gravitational dynamics are separate questions.
+The starting manuscript \cite{one} treats coherent sums with a common flag.
+Our main positive result removes this assumption entirely on a line.
+Our negative result distinguishes states that agree to arbitrarily
+high finite order. All dimensions and placements are fixed before taking
+the iid limit. Logs are base two except for $\ln$.
+
+Take a finite set $S$ of at least two distinct points in a Euclidean plane
+with one finite complex vector space per point. A restriction applies one
+linear map at each point. Products group legs at each point. Write
+$D_I(d)=\sum_{j=1}^d\bigotimes_{s\in I}|j\rangle_s$ with trivial factors
+elsewhere. Define $\Delta(I)$ as half the perimeter of the convex hull
+(length for a segment and zero for a singleton). For $g$ standard normal
+in the plane let $\mu_A$ be $\sqrt{2\pi}/2$ times the expected length of
+the set of real $t$ with $\{s:g\cdot s>t\}=A$, for nonempty proper $A$.
+Thus the total weight of cuts splitting $I$ is $\Delta(I)$. Indeed the
+projected range is half the total variation along the convex boundary,
+and $\mathbb E|g\cdot v|=\sqrt{2/\pi}\|v\|$. Put $D=\Delta(S)$.
+
+\paragraph{External hypotheses.}
+(E) uses the ordinary compatible Euclidean systems of \cite{eu}.
+On every finite configuration each system has a restriction-monotone
+price $H$ additive on products, unchanged by adjoining trivial legs,
+with $H(D_I(d))=\Delta(I)\log d$ and
+$2^{H(X\oplus Y)/D}=2^{H(X)/D}+2^{H(Y)/D}$ for a direct sum at
+all current sites. $H(0)=-\infty$. Use the pointwise supremum $P$
+over systems on the whole plane. It obeys
+$P(\sum_{j=1}^t X_j)\le\max_jP(X_j)+D\log t$ since summation is a
+restriction. Product additivity and the exact direct sum rule are used
+only where all systems agree. Local isometries have local left inverses.
+
+(C) is the correlation estimate in \cite{atg}, Theorems 5.8 and 8.3
+in the working numbering. For a normalized product $y$ of shared
+indices, $w=\sum_e\Delta(I_e)\log d_e$, and a unit vector $X$,
+\[
+ |\langle X,y\rangle|^2\le\min(1,2^{(P(X)-w)/D}).
+\]
+The bound persists under local isometric embedding of $y$ by pulling
+$X$ back using adjoints and retaining its norm factor. These inputs
+are hypotheses here. The arithmetic inequality used in the companion
+audit is unnecessary for our complex-state results.
+For $B\ge0$ put
+$F_n(B)=\sup_{P(X)\le B,\ \|X\|=1}|\langle X,\psi^{\otimes n}\rangle|^2$.
+There is no symmetry restriction on $X$.
+\input{line}
+\input{recursive}
+\input{obstruction}
+\input{parity}
+\input{exponents}
+\input{extensions}
+\input{physics}
+\input{chain}
+\input{audit}
+\begin{thebibliography}{99}
+\bibitem{one} \emph{Geometric prices beyond the Page curve}, supplied
+exploratory draft v0.1, 17 December 2026. Source and references in the
+accompanying phase I archive.
+\bibitem{eu} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+of tensors}, November 24 edition, 2026, OpenAI Math Release, preprint.
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry}, December 11
+edition, 2026, OpenAI Math Release, preprint.
+\bibitem{feng} P. Feng, \emph{Arithmetic Tensor Geometry and the Cost of
+Sharing Information}, arXiv:2612.21913, preprint.
+\bibitem{source} M. Hayashi, \emph{Exponents of quantum fixed-length
+pure state source coding}, arXiv:quant-ph/0202002.
+\bibitem{page} D. N. Page, \emph{Average entropy of a subsystem},
+arXiv:gr-qc/9305007. S. Sen, \emph{Average Entropy of a Subsystem},
+arXiv:hep-th/9601132.
+\bibitem{cap} K. Kawabata, T. Nishioka, Y. Okuyama and K. Watanabe,
+\emph{Probing Hawking radiation through capacity of entanglement},
+arXiv:2102.02425.
+\bibitem{bentkus} V. Bentkus, \emph{A Lyapunov-type bound in
+$R^d$}, Theory Probab. Appl. 49, 311--323, DOI 10.1137/S0040585X97981123.
+\bibitem{ok} K. Okuyama, \emph{Capacity of entanglement in random
+pure state}, arXiv:2103.08909.
+\bibitem{marg} S. Dartois, L. Lionni and I. Nechita, \emph{On the joint
+distribution of the marginals of multipartite random quantum states},
+arXiv:1808.08554.
+\bibitem{sz} P. J. Szab{\l}owski, \emph{Expansions of one density via
+polynomials orthogonal with respect to the other}, arXiv:1011.1492.
+\bibitem{keyl} M. Keyl and R. F. Werner, \emph{Estimating the spectrum
+of a density operator}, arXiv:quant-ph/0102027.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+arXiv:1709.07851.
+\bibitem{svw} J. A. Smolin, F. Verstraete and A. Winter,
+\emph{Entanglement of assistance and multipartite state distillation},
+arXiv:quant-ph/0505038.
+\bibitem{cw} P. Colomer and A. Winter, \emph{Decoupling by local random
+unitaries without simultaneous smoothing, and applications to multi-user
+quantum information tasks}, arXiv:2304.12114.
+\bibitem{ysm} H. Yamasaki, A. Soeda and M. Murao,
+\emph{Graph-associated entanglement cost of a multipartite state in
+exact and finite-block-length approximate constructions},
+Phys. Rev. A 96, 032330 (2017), arXiv:1705.00006.
+\end{thebibliography}
+\end{document}

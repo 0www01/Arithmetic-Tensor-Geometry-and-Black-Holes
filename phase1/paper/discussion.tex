@@ -1,0 +1,59 @@
+\section{Numerical checks and a finite certificate}
+We evaluated pure-state cuts by singular value decomposition (squared singular values above $10^{-13}$) and independently computed modular moments by applying reduced matrix logarithms to the full vector. For three parties the cut weight on singleton $A$ and its complement combined is $(d_{AB}+d_{AC}-d_{BC})/2$, by solving the three wire equations. The two orientations act identically on the pure state by Schmidt decomposition. We tested $d=2,3,4,8,16$ with three geometries and independent complex local basis changes via QR decomposition (seed 82643). The largest absolute eigenvalue deviation in the reference run was below $4\times10^{-16}$. These checks evaluate formulas on known states. They do not numerically optimize the asymptotic spectrum.
+
+For all 945 matchings of ten qubits on a regular decagon of side one, 41 of 42 prefix histories admit different final costs. The largest within-history spread is approximately $8.00947$. All line placements with unit gaps pass \eqref{eq:area}. For $d=2$ at equilateral unit spacing the common rate is $3.377444$, the diagonal exact price is $3.482892$, and the variances are $0$ and $1/2$.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{limits.pdf}
+\caption{Left, the shaded interval brackets the optimal diagonal fidelity at budget $nR$ for $d=2$. Right, achieved arithmetic errors for $q=\lfloor n/3+s\sqrt n\rfloor$, with Gaussian limits dashed. The jumps are rounding effects. The right curves are feasible errors, with asymptotic optimality supplied by Theorem~\ref{th:joint}.}
+\label{fig:results}
+\end{figure}
+
+The diagonal at $d=2$ has $\binom nk4^k$ entries of amplitude $3^{-n/2}2^{-k/2}$. Selecting the largest $\lfloor3^n2^{2n/3}\rfloor$ entries and renormalizing gives the lower bound in Figure~\ref{fig:results}. In \eqref{eq:dual} choose $\tau=3^{-n/2}2^{-t/2}$. With $K\sim\mathrm{Bin}(n,2/3)$ the amplitude upper bound becomes
+\[
+ \sqrt{\E[(1-2^{(K-t)/2})_+^2]}+2^{(2n/3-t)/2}.
+\]
+Numerical minimization over $t$ gives the table. Each trial threshold is independently valid. For a check without floating point optimization, $n=64,t=48$ gives squared fidelity strictly below $0.874$. Rounding each subtracted power down to a multiple of $10^{-14}$ and rounding both outer terms up gives the rational upper bound
+$349505330270155262537272129/(4\cdot10^{26})$.
+The included integer-arithmetic script verifies these operations by root comparisons.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Computed bounds and achieved relative squared errors, rounded to six places. Each half uses its own copy count.}\label{tab:results}
+\begin{tabular}{rrr@{\qquad\qquad}rr}
+\toprule
+\multicolumn{3}{c}{Diagonal fidelity at $nR$} &\multicolumn{2}{c}{Arithmetic example, $s=0$}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-5}
+$n$ & Truncation & Dual bound & $n$ & Achieved error\\
+\midrule
+64 & 0.776510 & 0.872738 & 60 & 0.377495\\
+256 & 0.691880 & 0.779675 & 240 & 0.396848\\
+512 & 0.653618 & 0.732987 & 960 & 0.406704\\
+1024 & 0.622507 & 0.690164 & 24000 & 0.414666\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the arithmetic example let $l$ count scalar sectors. Its law is $\mathrm{Bin}(n,1/3)$. Conditional on $l$, the second count is $\mathrm{Bin}(n-l,1/2)$. Thus the squared error of our construction is the sum over $l<q$ of its probability times the conditional probability that the second count exceeds $l$. We checked these tails against integer multinomial sums through $n=60$ on the plotted grid. Dense arrays at $n=1,2$ verify the grid and residual directly. The largest experiments use count distributions without forming exponentially large vectors.
+
+\section{Interfaces with gravity and limitations}
+\paragraph{An experiment one could specify.}
+Partition a regulated outgoing bath into finitely many orthogonal wave packets assigned to detector records. Fix a spatial metric on the array and a time ordering. A coherent record of which pair is entangled realizes \eqref{eq:F} if each laboratory has an orthogonal flag, including the spectator. The memory isometry realizes the release as a finite toy process. Given reduced density matrices and a joint purification, one can estimate the covariance in Proposition~\ref{th:cov}. A Page curve alone does not give it. Establishing an approximate common-sector hypothesis for radiation is a separate dynamical question.
+
+For a candidate state within trace distance $\delta$ of a pure flagged state (half the trace norm of the difference), any pure test probability changes by at most $\delta$. The corresponding suprema over a fixed candidate set differ by at most $\delta$ as well. For $n$ copies a telescoping bound gives $n\delta$. A single-copy fit at fixed error therefore fails to justify the asymptotic conclusion. A block-level approximation would suffice if its trace distance vanished.
+
+\paragraph{Geometry and causality.}
+The computed prices are invariant under rigid motions and scale with Euclidean length. Actual propagation times, horizons, redshifts and gauge constraints are absent. Even on a spatial slice a hyperbolic metric cannot simply be substituted into (E). In curvature $-1$ choose the center and four radius-$r$ points at right angles. Opposite pairs are distance $2r$, so a Hilbert realization would have the center as both midpoints. Adjacent distance $d$ would obey $2d^2=4r^2$ by the parallelogram identity. Instead $\cosh d=\cosh^2r>\cosh(\sqrt2r)$ for $r>0$, by comparison of power series from degree four onward. This rules out that isometric transfer. It leaves open the construction of other spectral spaces.
+
+For a rooted tree, the indicator of each root path in $\ell^2$ of its edges, weighted by square roots of edge lengths, realizes \emph{square root} tree distance by cancellation of the common path. This gives an alternative geometry for finite subsets of a Bruhat--Tits tree. The $p$-adic boundary theories and perfect-tensor codes in \cite{pad,pad2,pad3} use a non-Archimedean geometry. The coefficient lattice in Section~\ref{sec:arith} is independent of such a choice.
+
+\paragraph{Adelic comparison.}
+The number-field part of \cite{atg} treats simultaneous approximations via field traces, with uniform bounds on polynomial families and quantitative height and accuracy hypotheses. The separate comparison paper \cite{adelic} concerns a totally imaginary number field and weighted expected local gaps bounded by a multiple of logarithmic height. Its scalar case recovers the product formula $\sum_v n_v\log|c|_v=0$ with normalized local degrees. The later simultaneous version \cite{sim} is a separate work. We relied on release descriptions and abstract-level information for the two companion papers and invoke neither as a lemma.
+
+An application would need a common algebraic model of every amplitude, chosen places and lattices, a bound on heights under evolution, and an observable independent of unphysical changes of basis. The primitive-matrix example shows why this is substantive. General complex unitary evolution need not preserve a fixed number field. No identification of prime places with horizons or physical error rates follows.
+
+\paragraph{Open questions.}
+Can one prove the converse for weakly overlapping flags with quantitative block errors? Is there a replacement for the simultaneous eigenvectors in Proposition~\ref{th:cov}? Can the gathering condition be relaxed without a linear error penalty? Can a gravitational calculation with separately sourced modular insertions predict the cross terms for specified detector records? The current results establish no Page time shift, island rule, gravitational entropy formula or microscopic restoration of unitarity.
+
+\section*{Provenance and research disclosure}
+The human requester posed the physical direction and four-qubit test. An OpenAI AI assistant developed the arguments, searched public literature, wrote the manuscript and code, ran the calculations and conducted an internal adversarial review. No named authorship, affiliation, independent review or priority claim is implied. The project includes a source-access ledger and limitations. The Euclidean original and community revision \cite{etg,revised} are distinguished there. For ATG we used the released manuscript source \cite{atg}. Its internal date precedes the edition date. The reported formalization scopes do not certify the general ATG bounds used here.

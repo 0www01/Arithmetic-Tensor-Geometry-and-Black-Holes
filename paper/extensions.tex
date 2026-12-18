@@ -1,0 +1,90 @@
+\section{Extensions and limits of the price results}
+\paragraph{A strict extension.}
+The two-pair example above cannot be an all-site flagged sum with
+uniform product leaves. Its $AC$ marginal is a product. Any nontrivial
+common flag would give both $A$ and $C$ perfectly correlated outcomes
+of positive entropy, impossible for a product. A single uniform leaf
+has flat nonzero spectrum at $A$. This proves strict enlargement even
+after arbitrary local isometries. Further, one can use a nonuniform
+$AB$ sum whose second branch contains an additional pair, tensor it
+with a nonuniform $BC$ pair and let the probability of an internal
+choice depend on the first branch. The theorem requires a recursive
+factorization. It does not cover arbitrary dependencies among labels.
+
+\paragraph{What can be recovered.}
+In the full-flag class $P=D\log\mathbb E 2^{J/D}$. A segment of either
+nontrivial exponent curve adjacent to the common rate determines $Z$
+on an open interval by the slope argument. Finite exponential sums
+are entire, so this determines $Z(1)$ and the exact price. It even
+determines the law of $J$: subtract two putative laws on their finite
+union of supports and take derivatives at zero through one less than
+the support size. The resulting Vandermonde matrix is invertible.
+This identifiability says nothing about the conditioning of the inverse.
+In fact the absolute deviation of either parity partition sum from
+their average, divided by that average, is
+$\prod_j |a_j-1|/(a_j+1)\le3^{-m}$, since
+$u_e\le1$. Exact recovery can therefore involve exponentially small
+signals.
+
+\paragraph{General, even noncommuting cuts.}
+For any density matrix $\rho$, let
+$G_{AB}=\operatorname{Tr}\rho (K_A-S_A)(K_B-S_B)$.
+This is a Hermitian positive semidefinite Gram matrix via the
+Hilbert--Schmidt vectors $(K_A-S_A)\sqrt\rho$. Its real part $C$ has
+diagonal the capacities, and its imaginary part $J_{AB}^{\rm im}$ is
+$\operatorname{Tr}\rho[K_A,K_B]/(2\mathrm i)$. In particular
+\[
+ C_{AB}^2+(J_{AB}^{\rm im})^2\le C_{AA}C_{BB},\qquad
+ 0\le\mu^\top C\mu\le(\sum_A\mu_A\sqrt{C_{AA}})^2 .
+\]
+A changed self-adjoint kernel extension supported in the nullspace
+leaves these vectors unchanged because that projection has zero
+expectation. For nested cuts the commutator expectation vanishes by
+tracing to the larger cut and using cyclicity. At a pure state the
+symmetric logarithmic derivative Fisher matrix for
+$\exp(-\mathrm i\sum_A z_A K_A)\psi$ at zero is $4C$. Indeed for a
+rank-one projector $P$ its derivative satisfies
+$\dot P=P\dot P+\dot P P$, so $2\dot P$ is a valid logarithmic
+derivative, and the trace of the symmetrized product gives four times
+the real inner product of the perpendicular tangent components.
+The generators are fixed at the base state. This does not imply
+simultaneous attainability of all single-parameter bounds.
+
+\begin{theorem}[A mixed-state convention with a sharp reduction]
+Let the price ball for mixed candidates be finite mixtures of pure
+states each of price at most $B$, with fidelity the squared Uhlmann
+fidelity. For a target $\rho=\sum_i p_i|y_i\rangle\langle y_i|$
+with an orthogonal record of $i$ at every site, the supremal fidelity
+is exactly $\sum_i p_i F_{y_i}(B)$, where the latter is the one-copy
+pure optimum. For uniform shared-index product branches with prices
+$w_i$, iid copies have normal approximation with variable $w_i$ alone,
+assuming (E),(C).
+\end{theorem}
+\begin{proof}
+Measure each local block index and collect the joint outcome into
+classical blocks, retaining the post-measurement systems. Fidelity can
+only increase, as is seen by applying an isometric dilation to two
+purifications and then allowing all purifications of the outputs.
+Every conditional candidate is a mixture of allowed vectors by local
+restriction, including after normalization. If $q_i$ is the candidate
+mass on matched record $i$, blockwise square roots bound root fidelity
+by $\sum_i\sqrt{p_i q_i F_{y_i}(B)}$. Cauchy--Schwarz gives the claim
+as an upper bound, since $\sum q_i\le1$. Pure optimized approximants
+may be taken within the specified block by local projection, then
+renormalization. Mix such vectors with masses proportional to $p_i$
+times their actual fidelities and take limits. The zero case is trivial.
+Apply this result to whole words. At total branch cost $W$ the pure
+optimum is one for $W\le B$ and at most $2^{(B-W)/D}$ otherwise.
+Thus fidelity lies between $\Pr(W\le B)$ and
+$\Pr(W\le B+u)+2^{-u/D}$, giving the same quantile proof as before.
+\end{proof}
+Already the equal classical mixture of $|00\rangle,|11\rangle$ has
+zero price in this convention but one bit of marginal entropy.
+Thus a universal substitution of marginal entropy fails here.
+Free shared randomness is a modeling choice. For complexity, even
+arbitrary local unitaries on a product vector leave the price zero.
+For a finite gate alphabet any bounded circuit length yields finitely
+many exact outputs from a fixed input, whereas the local product
+orbit is uncountable. Thus price alone cannot upper-bound exact
+preparation length in that model. No conclusion about approximate
+Hayden--Preskill decoding follows.

@@ -1,0 +1,287 @@
+\section{Arbitrary pure states on a line}\label{sec:line}
+This section requires only (E). It uses no arithmetic correlation
+inequality. Let $x_1<\cdots<x_m$ be collinear, $g_i=x_{i+1}-x_i$,
+$D=\sum_{i<m}g_i$, and $I_i=[1,i]$. Use finite fixed local dimensions.
+Write $S_i$ for the entropy of the marginal on $I_i$ and $K_i$ for
+its negative binary log lifted to the global space, with zero on the
+kernel. Put $k_i=K_i-S_i$ (scalar terms multiply the identity).
+\begin{theorem}[Line theorem]\label{th:line}
+For every pure state, with no structural assumption, set
+\[
+ R=\sum_{i<m} g_i S_i,\qquad V=\|\sum_{i<m} g_i k_i\psi\|^2 .
+\]
+For $V>0$, $F_n(nR+z\sqrt n)\to\Phi(z/\sqrt V)$ at every real $z$.
+For $0<h<1$ the infimal squared-fidelity-$h$ budget is
+\[
+ B_n(h)=nR+\sqrt{nV}\,\Phi^{-1}(h)+o(\sqrt n),
+\]
+including $V=0$. In particular $R\le P(\psi)\le\sum_i g_i\log r_i$
+for prefix Schmidt ranks $r_i$. The lower bound holds for each compatible
+system separately.
+\end{theorem}
+We give a finite comparison and then identify its fluctuations. The
+techniques are related to spectrum estimation \cite{keyl} and assisted
+entanglement concentration \cite{svw,cw}. The random contractions below
+are used to test a candidate. There is no requirement to implement them
+with a specified probability.
+
+\subsection{A test using only the endpoint rank}
+Let $y$ be a unit vector with prefix purities
+$\operatorname{Tr}\rho_{I_i}^2\le 2^{-l_i}$ for $l_i\ge0$.
+For every unit vector $X$ of price at most $B$ we claim
+\begin{equation}\label{line-test}
+ |\langle X,y\rangle|^4\le 2^{m-1}\,2^{(B-\sum_i g_i l_i)/D}.
+\end{equation}
+In fact fix one system with $H(X)\le B$. Choose an integer
+$L\ge 2\max_i l_i+2$. Add to both states a normalized maximally
+entangled pair of rank $2^{u_i}$ across each adjacent link, where
+$u_i=\lceil L-l_i\rceil$. The price added is at most
+$DL-\sum_i g_i l_i+D$. Every cut separating the endpoints has purity
+at most $2^{-L}$ in the augmented target. A single crossing uses the
+prefix bound. Two or more crossings already supply at least $L$ bits
+from the added pairs. This use of a large common $L$ makes all other
+cuts harmless.
+
+At each interior site contract both augmented vectors with the same
+independent standard complex Gaussian bra (entry second moment one).
+Denote the resulting endpoint matrices by $M_X,M_y$. Isotropy gives
+$\mathbb E\langle M_X,M_y\rangle=\langle X,y\rangle$ and
+$\mathbb E\|M_X\|_F^2=1$. Local restriction and the two-site rule give
+$\operatorname{rank} M_X\le K=2^{(B+DL-\sum_i g_i l_i+D)/D}$.
+Further,
+\[
+\mathbb E\operatorname{Tr}[(M_yM_y^*)^2]
+ =\sum_{\substack{1\in A\\m\notin A}}
+ \operatorname{Tr}[(\rho^{\rm aug}_A)^2]\le 2^{m-2-L}.
+\]
+Here the trace on each side is of the squared matrix. Indeed the
+fourth moment of a Gaussian vector on two copies is identity plus
+swap by the two pairings. The trace inserts a swap on the first
+endpoint only. Each choice of interior swaps gives the purity of the
+corresponding subsystem by contracting indices. This formula uses
+unnormalized random outputs. If $\Pi$ projects onto the column
+space of $M_X$, then
+$\|\Pi M_y\|_F^2\le\sqrt{K\operatorname{Tr}[(M_yM_y^*)^2]}$
+by Hilbert--Schmidt Cauchy--Schwarz. Applying Cauchy--Schwarz to
+$\mathbb E\|M_X\|_F\|\Pi M_y\|_F$ and then Jensen proves
+(\ref{line-test}). Empty sets of interior sites cause no change.
+
+\subsection{Simultaneous permutation sectors}
+On the $n$ copies of each prefix decompose the permutation action of
+the symmetric group into isotypic spaces $U_\lambda\otimes M_\lambda$
+(irreducible times multiplicity). Use $d_\lambda=\dim U_\lambda$
+and write $P_{i,\lambda}$ for the central projections, suppressing the
+prefix in dimensions. We need only elementary finite group representation
+theory. Noncrossing projections already occur in quantum functionals
+\cite{cvz}. A unitary representation splits by successively taking invariant
+orthogonal complements. An intertwiner of irreducibles vanishes or
+is an isomorphism, and a self-intertwiner is scalar by taking an
+eigenspace. Hence the commutant is the sum of full matrix algebras on
+the multiplicities. The isotypic projection is in the span of group
+elements: averaging $\pi(g)A\sigma(g)^*$ gives an intertwiner, zero
+for inequivalent irreducibles and $\operatorname{Tr}(A)I/d_\pi$
+for identical ones. Applying this to matrix units gives the formula
+$d_\lambda\sum_g\overline{\chi_\lambda(g)}\pi(g)/n!$
+with $\chi_\lambda$ the irreducible character.
+
+For prefix dimension $d$ the commutant consists of matrices invariant
+under simultaneous permutations of row and column words. Entries
+are constant on orbits indexed by counts of the $d^2$ possible
+letter pairs. Thus $\sum_\lambda(\dim M_\lambda)^2\le(n+1)^{d^2}$.
+Both the number of sectors and every multiplicity are polynomial.
+Central projections for nested prefixes commute: every simultaneous
+permutation on a larger prefix conjugates the smaller central projection
+to itself. All projections also commute with whole-copy permutations.
+
+Measure these projections jointly on $\psi^{\otimes n}$. Denote by
+$T$ the number of nonempty joint sectors, by $p_\tau$ their masses,
+by $y_\tau$ their normalized vectors, and define
+\[
+ L_i=\sum_\lambda (\log d_\lambda)P_{i,\lambda},\qquad
+ W=\sum_i g_i L_i .
+\]
+Use $W$ also for the measured random variable. Each $y_\tau$ is
+invariant under whole-copy permutations. Its prefix reduction commutes
+with the prefix representation and lies in one sector. It is therefore
+$I_{d_\lambda}/d_\lambda$ times a multiplicity density matrix. Its
+purity is at most $1/d_\lambda$, and its rank is at most
+$d_\lambda\dim M_\lambda$. This applies to every prefix simultaneously.
+
+For any vector with prefix ranks $r_i$, an exact chain with bonds $r_i$
+exists: take a basis of each span of conditional suffix vectors. Expanding
+the preceding basis in the next physical leg and the next suffix basis
+gives the local tensors, starting and ending with a scalar bond.
+Contracting these tensors against adjacent pairs produces the vector.
+Hence $P(y_\tau)\le W_\tau+c\log(n+1)$ for a constant $c$ depending
+only on placement and dimensions. Keeping whole sectors and paying
+$D\log T$ for summation gives the direct bound below with a larger $c'$.
+For the converse apply (\ref{line-test}) to each high sector with
+$l_i=\log d_\lambda$, then sum amplitudes, using $\sqrt{p_\tau}\le1$.
+For $u\ge0$,
+\[
+\begin{split}
+ \Pr[W\le B-c'\log(n+1)]&\le F_n(B),\\
+ \sqrt{F_n(B)}&\le \sqrt{\Pr[W\le B+u]}
+                  +T\,2^{(m-1)/4-u/(4D)} .
+\end{split}
+\]
+No projection of $X$ onto a nonlocal permutation sector was used.
+
+\subsection{Joint normal law despite noncommutation}
+For one prefix put $Z_i=\sum_{a=1}^n K_i^{(a)}$.
+The operator $L_i$ commutes with the prefix density matrix to the
+$n$th tensor power and with $Z_i$ (the sum is invariant under permutations).
+On its support $Z_i$ equals the negative log of that power.
+The simultaneous outcome under the state satisfies $Z_i\ge L_i$:
+each nonzero eigenvalue in a sector occurs at least $d_\lambda$
+times, so is at most $1/d_\lambda$. Moreover
+\[
+ \Pr[Z_i-L_i>v]\le 2^{-v}\sum_\lambda\dim M_\lambda .
+\]
+Indeed each such eigenvalue contributes at most $2^{-v}/d_\lambda$
+and the sector dimension is $d_\lambda\dim M_\lambda$. Consequently
+$\|(Z_i-L_i)\psi^{\otimes n}\|=O(\log(n+1))$ by integrating the tail.
+This proof also covers nonfaithful marginals.
+
+For real fixed $t_i$, compare the products, in increasing order from
+left to right, of $e^{\mathrm i t_i L_i/\sqrt n}$ and
+$e^{\mathrm i t_i Z_i/\sqrt n}$ on the input. Telescope from the
+largest prefix down. All already replaced factors on the right can,
+on the input, be written as a unitary on the complement of the current
+prefix. Indeed each individual exponential on the original vector
+can be moved to the complementary marginal by Schmidt decomposition.
+Move the rightmost one first, then commute it past all the smaller
+prefix operators, and continue. The complementary factors need not
+commute with one another. They commute with both current operators.
+Thus the norm cost of replacement is at most
+$|t_i|\|(L_i-Z_i)\psi^{\otimes n}\|/\sqrt n=o(1)$.
+This argument avoids replacing a logarithm on an uncontrolled rotated
+state.
+
+Centering each observable by $nS_i$, the resulting characteristic
+function differs by $o(1)$ from
+\[
+ \left(\langle\psi|\prod_{i=1}^{m-1}
+ e^{\mathrm i t_i k_i/\sqrt n}|\psi\rangle\right)^n .
+\]
+For $i<j$ the expectation of $[K_i,K_j]$ is zero, by tracing to
+$I_j$ where the density commutes with $K_j$. Taylor expansion gives
+the inner scalar as $1-\|\sum_i t_i k_i\psi\|^2/(2n)+O(n^{-3/2})$.
+The characteristic function continuity theorem gives a joint centered
+Gaussian limit with the real modular Gram matrix as covariance. This
+is a limit of commuting measurements, not simultaneous measurement
+of the original modular generators.
+
+Take $u$ a sufficiently large multiple of $\log(n+1)$ so the
+remainder vanishes. The finite bounds prove Theorem~\ref{th:line} by
+continuity at the interior normal quantile. For zero variance sandwich
+the quantile between offsets $\pm\epsilon\sqrt n$, clipping the lower
+budget at zero. If $R=0$ every prefix has rank one. Finally, exact
+powers cost $nP(\psi)$, or $nH(\psi)$ when the whole proof is run for
+one system, yielding the entropy lower bound. On a line each gap has
+two orientations of weight $g_i/2$. Their logarithms agree on $\psi$
+by Schmidt decomposition, so $R,V$ are exactly the oriented-cut
+expressions of the original proposal.
+
+\subsection{The cost of fixing the wires in advance}
+Let $C_n(h)$ be the least total pair-wire cost for a pure restriction
+of fidelity at least $h$, with no restriction on the lengths or
+dimensions of individual wires on these sites. This differs from a
+spectral budget even if every restriction succeeds with nonzero
+probability. Let $Z$ be the limiting centered normal vector above.
+\begin{theorem}[Wire dispersion]\label{th:wires}
+For any pure input on the line and $0<h<1$,
+\[
+ C_n(h)=nR+\sqrt n\,\inf\{g\cdot z:\Pr[Z_i\le z_i\ \forall i]\ge h\}
+       +o(\sqrt n).
+\]
+This calculation uses just bipartite rank. It is independent of (E).
+\end{theorem}
+\begin{proof}
+For any particular candidate the optimal exact wire cost equals
+$\sum_i g_i\log r_i$. Every wire pays its log dimension across each
+gap traversed, bounding the output rank at each cut by multiplication,
+and the chain construction attains equality. In a box of log rank
+budgets $b_i$, retaining all sectors with $L_i\le b_i-c\log(n+1)$
+for all $i$ is feasible for large fixed $c$, since ranks add at most
+linearly under summation and there are polynomially many sectors.
+Conversely if one $L_i>b_i+u$, the squared overlap with that sector
+is at most $2^{-u}$ by projection onto the candidate's prefix support
+and the sector eigenvalue bound. Thus the optimal amplitude is at most
+the square root of the probability of the enlarged box plus
+$T2^{-u/2}$. Take $u$ a sufficiently large multiple of $\log(n+1)$.
+
+For a feasible limiting box $z$, increasing all thresholds by
+$\epsilon>0$ gives probability strictly above $h$ unless it was
+already above. Indeed the Gaussian has positive density on its
+linear support. If the probability lies strictly between zero and one,
+a segment in that support from an interior point to a point outside
+crosses a face, and the enlarged box contains a relatively open
+part of the exterior. Coordinates of zero variance are constant zero
+and have nonnegative feasible thresholds. Thus the enlarged box is
+a continuity set, giving the upper estimate after $\epsilon\downarrow0$.
+For the reverse estimate use any nearly optimal sequence and center
+and scale $b_i$ by $nS_i,\sqrt n$. No coordinate can tend to
+$-\infty$ along a subsequence by marginal tightness and the converse.
+The total upper estimate and positive gaps then bound all coordinates
+above. Extract a convergent subsequence at the lower limit. Applying
+the closed-set upper bound for weak convergence to arbitrarily small
+closed enlargements of its limit box gives probability at least $h$
+there, by continuity from above. This proves the assertion even for
+singular covariance.
+\end{proof}
+
+For two identical nonuniform entangled pairs on $AB$ and $BC$
+with unit gaps, the two limiting variables are independent centered
+normals with standard deviation $\sigma>0$. At $h=1/2$ the spectral
+second-order coefficient is zero. The wire coefficient is
+$2\sigma\Phi^{-1}(1/\sqrt2)>0$. Indeed $\log\Phi$ is concave:
+its natural-log second derivative has sign opposite to
+$x\Phi(x)+\phi(x)=\int_{-\infty}^x(x-t)\phi(t)\,dt>0$,
+where $\phi$ is the standard normal density. Equal thresholds maximize
+the joint probability at fixed sum. This illustrates why summing
+sector prices cannot be replaced by taking the largest bond dimension
+separately at each gap.
+
+\paragraph{Tree metrics for the wire problem.}
+The wire theorem holds also on a finite weighted tree with positive
+lengths and parties at its vertices (trivial helper legs allowed).
+Exact tree costs and second-order edge bounds were studied by
+Yamasaki, Soeda and Murao \cite{ysm}. Their Theorem 7 uses a trace
+distance task. Our statement optimizes a joint probability at fixed
+squared fidelity, retaining all edge covariances.
+Use each descendant subtree as one shore, taking the factors of the
+characteristic function in an order with descendants before ancestors.
+The sets are nested or disjoint, so the central projections commute.
+For a given factor, every factor to its right acts on a disjoint
+subtree or a strict ancestor. Move disjoint factors to the left of
+all those ancestors within the right product. A disjoint factor
+originally to the right of an ancestor must be disjoint from that
+ancestor, by the chosen order, so each such swap is valid. The ancestor
+chain can now be replaced on the input by complementary actions as
+before. The remaining factors are all supported outside the current
+subtree. This proves the same Gaussian law. The exact tree construction
+uses the span of conditional vectors on each subtree. That span lies
+in the vertex space times the child spans because projection onto
+each child span fixes the original vector. Expanding bases in these
+spaces realizes all edge ranks simultaneously. Counting traversed
+edges gives the converse, and the box proof is unchanged. This does
+not construct compatible spectral systems on arbitrary tree metrics.
+
+In the usual finite-round model with free classical messages and
+maximally entangled edge resources the squared-fidelity optimum is
+unchanged. Indeed for a pure target squared fidelity is linear in
+the output. Refining local operations into individual Kraus outcomes
+and resolving any discarded local systems into bases expresses the
+output as a mixture of pure restrictions. One branch is at least as
+good as the average. Conversely the subtree bases above may be taken
+orthonormal, so each expansion is an isometry. Prepare the root vector,
+teleport each child register to its vertex and iterate these isometries.
+A rank-$r$ pair suffices to teleport an $r$-dimensional register:
+project input and sender half onto the orthonormal vectors
+$r^{-1/2}\sum_j e^{2\pi\mathrm i pj/r}|j,j+q\bmod r\rangle$.
+For outcome $(p,q)$ the receiver has the input with basis $j$ shifted
+by $q$ and phase $e^{-2\pi\mathrm i pj/r}$, up to a factor $1/r$,
+which is corrected by a local unitary after normalization. This works
+also on entangled inputs by linearity. Arbitrary pair wires along the
+tree metric can be replaced by their edge routes at equal total cost.

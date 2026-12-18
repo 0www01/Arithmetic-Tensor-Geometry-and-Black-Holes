@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+paper/main.aux
+paper/main.log
+paper/main.out
+paper/main.blg
+paper/main.pdf
+.DS_Store

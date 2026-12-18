@@ -1,0 +1,5 @@
+{
+ "name":"tensor-prices-phase2","version":"0.2.0","private":true,
+ "scripts":{"simulate":"node src/haar.cjs","plot":"node src/plot.cjs"},
+ "dependencies":{"@resvg/resvg-js":"2.6.2","ml-matrix":"6.15.1","pdfjs-dist":"4.8.69"}
+}

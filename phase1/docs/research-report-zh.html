@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>佩奇曲线之外的张量价格｜中文研究报告</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e5ebec;color:#162f41;font:10.4pt/1.67 "Noto Sans CJK SC",sans-serif}
+section{background:white;position:relative;margin:0 auto;width:210mm;height:297mm;padding:15mm 19mm 17mm;break-after:page}
+section:last-child{break-after:auto}
+header,footer{color:#146572;font:600 9pt/1.5 "Noto Sans CJK SC";letter-spacing:.65px;border-bottom:1px solid #78a3a9;padding-bottom:7px;display:flex;justify-content:space-between}
+footer{position:absolute;bottom:12mm;left:19mm;right:19mm;border-top:1px solid #78a3a9;border-bottom:none;padding-top:6px}
+h1,h2,h3{color:#113f50;margin:0;font-weight:700}
+h1{font:700 25pt/1.38 "Noto Serif CJK SC";margin:16px 0 7px}h2{font-size:18pt;margin:15px 0 9px}h3{font-size:12pt;margin:13px 0 3px;color:#0d6770}
+p{margin:5px 0 8px}strong{color:#983e22}b{color:#0e6470}
+.intro{font-size:11.5pt;line-height:1.6;margin:12px 0}
+.box{background:#eef6f6;border-left:3px solid #177680;padding:10px 14px;margin:13px 0}
+figure{margin:13px 0 8px}img{width:100%;display:block}
+figcaption,.small{margin-top:5px;font-size:9pt;color:#42606d}
+table{width:100%;border-collapse:collapse;font-size:9.65pt;margin:8px 0 10px}
+th,td{text-align:left;border-bottom:1px solid #cad9db;padding:6px 7px;vertical-align:top}
+th{color:#175c65;background:#edf5f4}
+a{color:#126778;text-decoration:none;border-bottom:1px solid #add1d0}
+.formula{font:12pt/1.55 Georgia,"Noto Serif CJK SC",serif;text-align:center;margin:6px 0}
+</style>
+<section>
+<header><span>量子信息与数学物理　／　研究报告</span><span>2026 年 12 月 17 日　·　v0.1</span></header>
+<h1>佩奇曲线之外的张量价格</h1>
+<p class="intro">即使每个二分割的纠缠谱都相同，多份量子态在有限精度下所需的几何价格仍可能不同。差别来自不同分割上的信息量如何一起波动。</p>
+<div class="box"><strong>研究判断</strong>　最值得跟进的结果是一个三方纯态反例，以及解释它的二阶近似公式。现有结果适用于有限量子寄存器，尚未导出黑洞蒸发的新定律，也没有解决信息悖论。</div>
+<h3>四比特起点完全成立</h3>
+<p>令 A、B、C、D 按周界顺序位于单位正方形四角，再按同一顺序释放。每条跨越已释放和未释放两组的 Bell 对贡献一比特熵，其余贡献零。两种配对的前缀熵都是 <b>0、1、2、1、0</b>。</p>
+<figure><img src="../figures/square.png"><figcaption>图 1　两种配对及释放曲线。右图把未释放的寄存器合并在正方形中心。交叉线没有共同节点。</figcaption></figure>
+<p>按欧氏谱价格公理，二元共享指标的价格是两点距离，独立张量积的价格相加。第一种态占用两条对角线，价格为 <b>2√2</b>。第二种态占用两条边，价格为 <b>2</b>。归一化只乘以非零标量，因此这些值精确适用于 Bell 态。此处只用到欧氏理论，无须数域或 p 进误差。</p>
+<h3>什么时候佩奇曲线已经足够</h3>
+<p>对任意偶数个发射点的 Bell 完美配对，前缀熵能确定所有配对的加权总成本，当且仅当每个 i &lt; j &lt; k &lt; l 都满足下式。</p>
+<div class="formula">d(i,k) + d(j,l) = d(i,l) + d(j,k)</div>
+<p>必要性来自交换两个闭合端点。充分性来自距离表上三角可分解成起点项与终点项。若各点按发射次序排在一条直线上，总价格就是每段间距乘该段前缀熵再求和。这个负面结果限定了研究价值，单用发射时间作坐标可能只会重新计算已知的熵曲线。</p>
+<footer><span>探索性研究　·　未经独立同行评审</span><span>01　／　04</span></footer>
+</section>
+<section>
+<header><span>核心数学结果　／　所有分割上的谱都相同</span><span>英文稿第 5–6 节</span></header>
+<h2>相同边缘谱，为什么价格还能不同</h2>
+<p>正方形例子可以用非前缀熵 S(AC) 区分。更严格的检验需要消除这种解释。我们构造了局域维数为 2d+1 的三方纯态。d 取 2 时，每方只需五个能级。</p>
+<p><b>态 F</b>　把 AB、AC、BC 三种共享一个 d 维最大纠缠对的分支等幅相干叠加。每方都有正交的局域子空间记录所在分支，未参与该对的一方也能识别分支。</p>
+<p><b>态 G</b>　三方共用同一标签，标签 0 的概率为 1/3，其余 2d 个标签各为 1/(3d)。取这些概率的正平方根作振幅。两态都保持纯态相干性。</p>
+<p>两态每个单方边缘都有一个 1/3 和 2d 个 1/(3d) 的特征值。由纯态的 Schmidt 分解，互补分割的非零谱也相同。于是所有二分割熵、Rényi 熵、秩和单个分割上的信息量方差都一致。</p>
+<table><tr><th>单位等边三角形，d = 2</th><th>态 F</th><th>态 G</th></tr>
+<tr><td>精确价格</td><td>3.377444</td><td>3.482892</td></tr>
+<tr><td>允许固定失真后的每份极限价格 R</td><td>3.377444</td><td>3.377444</td></tr>
+<tr><td>二阶公式中的方差 V</td><td>0</td><td>0.5</td></tr>
+<tr><td>预算为 nR 时的最优平方保真度极限</td><td>1</td><td>1/2</td></tr></table>
+<h3>差异来自不同分割之间的协方差</h3>
+<p>对论文指定的正交分支类，令分支概率为 p(i)，分支内的共享指标总价为 w(i)，全体站点的归一化平均宽度为 D。抽到分支 i 时定义 J(i) = w(i) − D log2 p(i)。其均值是 R，方差是 V。对于固定目标平方保真度 f 和 V &gt; 0，有</p>
+<div class="box formula">B(n,f) = nR + √(nV) z(f) + O(log n)</div>
+<p>z(f) 是标准正态分布的 f 分位数。R 等于各切割熵的几何加权和。V 还包括不同切割的模哈密顿量之间的协方差。F 的每个分支恰有一个旁观者，G 的三个观察者一起读到同一个稀有或常见标签。这解释了为什么单个分割的全部谱仍不足以确定二阶项。</p>
+<p class="small">精确价格差由欧氏价格公理推出。最优近似的下界依赖 ATG 定理 5.8 和 8.3。研究没有证明每个价格预算都能由通信协议达到。</p>
+<footer><span>信息量以比特计　·　几何长度使用给定坐标</span><span>02　／　04</span></footer>
+</section>
+<section>
+<header><span>数值实验　／　算术误差的适用边界</span><span>英文稿第 7–8 节</span></header>
+<h2>两种近似问题必须分开</h2>
+<p><b>复量子态近似</b>　允许任意同格式的复数候选态，仅限制候选态的价格。用归一化态之间内积的模平方作为保真度。在相同的 nR 预算下，态 F 可精确表示，态 G 必须付出损失。</p>
+<figure><img src="../figures/limits.png"><figcaption>图 2　左图阴影是最优保真度的上下界。右图实线是给定算术构造的误差，虚线是相应的理论极限。有限样本没有直接求解全局最优价格。</figcaption></figure>
+<p>64 份时，态 G 的可达保真度约为 0.776510，数值计算的上界约为 0.872738。另用整数运算验证了一个稍宽的上界 <strong>小于 0.874</strong>。这项检验不依赖浮点优化是否找到最好的阈值，但仍依赖 ATG 相关性定理。</p>
+<h3>整数表示下的联合极限</h3>
+<p>把每份整数张量拆成受价格约束的候选项、能被指定模数整除的项，以及普通残差。对存在共同汇集点的特殊分支类，价格预算和模数指数同时在均值附近按 √n 变化时，最优相对残差平方趋于二维正态分布的一个区域概率。</p>
+<p>取坐标 0、1、2，三个分支分别为 AB 共享四值标签、AC 共享四值标签和单一乘积项，整数系数为 1、1、2。分支概率均为 1/3。价格信息和系数绝对值的二进制对数相关系数为 −√3/2。在中心预算处，极限为 <strong>5/12 ≈ 0.416667</strong>。计数实验所得可达误差在 240 份时为 0.396848，在 24,000 份时为 0.414666。</p>
+<h3>局域换基反例</h3>
+<p>单位矩阵与行向量为 (3,4)、(−4,3) 的整数矩阵经归一化后局域正交等价。固定模 2 并令候选项为零，前者的最小相对残差范数为 1，后者为 (1/5) 的 n 次方。两者的整数表示都已去除公因子。这个反例排除了直接把系数整除性视为量子态物理噪声的做法。</p>
+<footer><span>数值由 Python 生成　·　独立整数证书随项目提供</span><span>03　／　04</span></footer>
+</section>
+<section>
+<header><span>研究判断　／　证据、优先权与下一步</span><span>2026 年 12 月 17 日</span></header>
+<h2>哪些结论可以保留</h2>
+<table><tr><th style="width:26%">证据层级</th><th>结论与边界</th></tr>
+<tr><td>直接证明</td><td>四比特前缀熵、配对判据、三方边缘等谱、模协方差恒等式、整数换基反例和双曲距离反例。精确谱价格的计算以欧氏价格公理为前提。</td></tr>
+<tr><td>依赖预印本的证明</td><td>有限块保真度上界、二阶近似公式、固定预算的转化障碍、算术联合极限。分别标明了对 ATG 定理 5.8、8.1 或 8.3 的依赖，未独立形式化核验。</td></tr>
+<tr><td>可能有原创性</td><td>同全部二分谱但几何价格方差不同的显式态族，受限类别中从价格近似导出模协方差，以及把幅度尺度和价格同时纳入算术极限。检索未证明优先权。</td></tr>
+<tr><td>物理假说</td><td>分区辐射中不同模哈密顿量的相关性可能提供额外诊断。没有证明真实霍金辐射具备共同正交标签，也未推出蒸发动力学。</td></tr></table>
+<h3>最值得继续研究的物理问题</h3>
+<p>可以先在带有非引力辐射浴的可解模型中，固定三个波包分区和探测器距离，计算同一时刻三个分区模哈密顿量的交叉协方差。再与单区容量、佩奇曲线和岛转变比较。如果没有近似正交的局域记录，论文的二阶公式就不能直接用于该模型。</p>
+<p>双曲空间中，中心与四个等半径正交方向点已能违反希尔伯特空间的平行四边形恒等式。树路径指示向量能实现的是树距离的平方根。全息边界的 p 进几何、数域系数的 p 进范数和普通通信误差需要分别定义。</p>
+<h3>原始资料与尚未完成的核验</h3>
+<p>取得 <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex">ATG 的完整主源码</a>，其文内日期为 12 月 9 日，仓库版次为 12 月 11 日。取得欧氏论文 11 月 24 日版的索引全文及 <a href="https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/">12 月 10 日社区修订文本</a>。没有证明已覆盖所有未索引的修订，也未逐行独立核验长证明。</p>
+<p>两篇 adelic comparison 配套稿未取得全文，Hawking 1976 年原文也未完整读取。部分物理论文只核对了摘要或相关章节。项目内列出访问记录和引用层级。Feng 已使用固定模数放大法，黑洞多重熵和纠缠容量也已有文献。</p>
+<p class="small">人类提出研究方向和正方形例子。AI 助手完成检索、推导、实现、实验、撰写与内部审查。未指定实名作者、机构或许可，尚未对外发表。</p>
+<footer><span>完整证明及 48 条参考文献见英文稿</span><span>04　／　04</span></footer>
+</section></html>

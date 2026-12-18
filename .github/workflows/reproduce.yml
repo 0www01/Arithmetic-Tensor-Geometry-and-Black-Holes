@@ -1,0 +1,42 @@
+name: Reproducibility checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Verify shipped file integrity
+        run: python src/release.py
+
+      - name: Run regression suite on shipped data
+        run: python src/tests.py
+
+      - name: Install deterministic simulation dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Regenerate Haar release and distributed-release data
+        run: |
+          node src/haar.cjs
+          node src/line.cjs
+
+      - name: Run regression suite on regenerated data
+        run: python src/tests.py

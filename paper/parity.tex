@@ -1,0 +1,46 @@
+\section{An obstruction at every finite moment order}
+\label{sec:parity}
+For three sites write $d_e$ for the lengths of the three edges,
+$D=\sum_e d_e/2$ and $u_e=d_e/D$. All logarithms are binary.
+The following construction needs only the price laws (E).
+\begin{theorem}
+For each $m\ge3$ there are two finite tripartite pure states with identical
+spectra at every cut and identical expectations of \emph{every ordered product}
+of fewer than $m$ cut modular Hamiltonians. Their exact prices differ on
+every placement of the three distinct sites, including collinear placements.
+The gap can be made arbitrarily large at any fixed such placement.
+\end{theorem}
+\begin{proof}
+Assign the $m$ bits to edges by a surjection $j\mapsto e_j$.
+Let $b$ be uniform on strings of parity $\epsilon$. Form a coherent
+orthogonal direct sum over those $M=2^{m-1}$ strings with amplitudes
+$1/\sqrt M$. Within each block supply one Bell pair on $e_j$ for each
+$b_j=1$, with separate legs. Give even the spectator a separate local
+block. At vertex $v$ put $h_v(b)=\sum_{j:v\in e_j}b_j$.
+The marginal has eigenvalue $1/(M2^{h_v})$ with multiplicity $2^{h_v}$
+from that block. Any proper subset of the bits is uniform under either
+parity, and each $v$ misses at least one bit. Thus even the total local
+dimensions coincide. Schmidt decomposition supplies the complementary
+spectra with their zeros. On each normalized block vector the modular
+operator for either orientation of the singleton cut acts by
+$\log M+h_v$. Products of length less than $m$ give polynomials of
+degree less than $m$, whose monomials miss some bit. This proves the
+moment assertion.
+
+Put $a_j=2^{u_{e_j}}$. Direct summation gives
+\[
+ 2^{P_\epsilon/D}=\tfrac12\left(\prod_j(1+a_j)
+                +(-1)^\epsilon\prod_j(1-a_j)\right).
+\]
+No factor of the second product vanishes. Tensor powers scale prices
+linearly. The marginal spectra then multiply and modular actions on
+block words add, preserving the low moments by independence. This
+proves amplification with growing local dimensions.
+\end{proof}
+For $m=3$ on a unit equilateral triangle the local dimensions are nine.
+The two partition sums are $1+3a^2$ and $3a+a^3$ with $a=2^{2/3}$.
+Their price difference (even minus odd) is about $-0.05064406$.
+Both have rate $4.5$ and variance $3/4$. This example matches the
+entire covariance matrix. The elementary parity identity itself is
+classical. The exponent comparison below explains how the missing
+information becomes visible even in an approximation problem.

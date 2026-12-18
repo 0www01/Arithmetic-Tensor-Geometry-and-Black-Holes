@@ -1,0 +1,131 @@
+\subsection{Universality and a distributed release curve}
+The two-cut theorem also holds for normalized tensors with iid
+centered entries of unit second absolute moment and all moments finite,
+real or complex. There is no assumption of unitary invariance. On a
+zero vector, an event with vanishing probability, define the direction
+arbitrarily. To prove the assertion, group index assignments in the
+trace proof by equalities of row and column indices and edge colors.
+Any independent entry appearing once gives zero. Thus at most $d$
+distinct colored edges occur. Fewer give at most $d$ vertices, a
+vanishing term after normalization. At equality with $d+1$ vertices
+the graph is a tree and each edge is traversed once in each direction.
+Only the second absolute moment enters. Requiring distinct labels on
+distinct vertices on each shore replaces powers by falling factorials
+with identical leading coefficients. In a covariance the two traces
+cancel term by term unless they share an entry, hence form a connected
+graph with at most $d+1$ vertices against two trace divisors.
+The same tightness and truncation arguments apply. This gives, in
+particular, a comparison ensemble with independent uniform real and
+imaginary parts.
+
+There is also a one-copy consequence. At fixed smaller-to-larger ratio
+$m/l\to s\in(0,1]$ and fixed squared fidelity $h$, let $\theta_h$
+solve $\theta_h-\sin(2\theta_h)/2=\pi h$. The required Schmidt rank
+divided by $m$ converges in probability to
+\[
+ q_s(h)=\frac2\pi\int_0^{\theta_h}
+ \frac{\sin^2\theta}{1+s+2\sqrt s\cos\theta}\,d\theta .
+\]
+Indeed the top mass threshold is the unique interior quantile of
+the state-weighted marginal law. At two fixed angles bracketing it,
+the top masses converge, as do the fractions of eigenvalues, obtained
+by integrating $1/x$ above their strictly positive thresholds.
+Squeezing and shrinking the bracket proves the formula even with ties.
+Thus at balance the $90\%$ budget equals $\log m-0.97198+o_P(1)$.
+The numeric constant is a quadrature, not a new entropy law.
+
+\paragraph{Distinct detector positions.}
+Put emitted qubits at $1,\ldots,k$ on a line and the remaining memory
+at $k+1$ (a trivial leg at the end). This convention moves the memory
+as release proceeds. With $r_i^*=\min(i,N-i)$ the exact spectral price
+is almost surely $P_k=\sum_{i=1}^k r_i^*$ for any absolutely continuous
+ensemble under (E). The upper bound is the chain construction. For
+the lower bound let $k\ge1$ and add $L-r_i^*$ Bell pairs at gap $i$,
+where $L\ge N$. There is a fixed contraction at interior sites giving
+endpoint rank $2^L$ for at least one input. Pair qubit $j$ with
+$N+1-j$ for $j\le\lfloor N/2\rfloor$, leaving a possible middle
+spectator pure. Ignore pairs within the memory. Each pair points to
+the right and exactly $r_i^*$ original pairs cross gap $i$. With the
+padding, every gap has $L$ rightward pairs crossing it. At every
+interior site the number arriving therefore equals the number departing.
+Match them bijectively by Bell bras, contracting spectators against
+their known vectors. The resulting $L$ paths connect the endpoints.
+An endpoint minor of size $2^L$ is consequently a nonzero polynomial
+in the input amplitudes. It is nonzero almost surely (induct on the
+variables and use the finite roots of a nonzero univariate polynomial).
+Subtracting the added price from $kL$ proves the lower bound.
+This reasoning includes $k=N$, when the last gap is entirely padding.
+
+By Theorem~\ref{th:line} the rate $R_k$ is the sum of prefix entropies
+through $k$, and $V_k$ sums the entire covariance matrix of those
+prefixes. For each fixed $N$ these are iid approximation coefficients
+of a single sampled state. We now pass to large even $N$ in these
+coefficients. No uniform interchange of the two limits is needed.
+\begin{theorem}[Total dispersion in the release model]
+For the Haar ensemble or the continuous iid ensemble above, put
+$u=i-N/2$, $v=j-N/2$ and
+\[
+ c(u,v)=\frac{\sum_{a\ge1}2^{-a|u-v|}
+ A_a(2^{-|u|})A_a(2^{-|v|})}{(\ln2)^2}.
+\]
+For $k=N/2+d$ with fixed integer $d$, or $k=N$ with $d=+\infty$,
+in probability,
+\[
+ P_k-R_k\longrightarrow\sum_{u\le d}\frac{4^{-|u|}}{2\ln2},
+ \qquad V_k\longrightarrow\sum_{u,v\le d} c(u,v).
+\]
+At completion these limits are $5/(6\ln2)$ and approximately
+$5.453904$. The sum of the diagonal terms alone is approximately
+$2.393626$. The exact completed price is $N^2/4$.
+\end{theorem}
+\begin{proof}
+For fixed offsets the two-cut limit has $b=2^{v-u}$, $s=4^u$,
+$t=4^{-v}$ if $u\le v$. Its zero mode for the log on the smaller shore
+is $4^{-|u|}/2$ in natural units, by the same Fourier expansion
+(the weight is $(1-\cos 2\theta)/\pi$). This gives each summand.
+
+For uniform control let $x$ run through the $m$ eigenvalues of the
+smaller reduction multiplied by $m$. The entropy deficit in natural
+units is bounded by the average of $(x-1)^2$ by $\ln x\le x-1$.
+The capacity in natural units is bounded by the same average since
+$x\ln^2x\le(x-1)^2$ by $|\sinh t|\ge |t|$, including the zero limit.
+For an unnormalized $m$ by $l$ iid matrix $X$ with unit entry variance
+put $Q=XX^*/l$ and $T=\operatorname{Tr}Q/m$. Counting diagonal and
+off-diagonal entry variances gives
+\[
+ \mathbb E\,m^{-1}\operatorname{Tr}[(Q-I)^2]
+  =(m-1+\mathbb E|X_{11}|^4-1)/l .
+\]
+On $T\ge1/2$, normalization costs at most a factor four since
+$\operatorname{Tr}[(Q-TI)^2]\le\operatorname{Tr}[(Q-I)^2]$.
+On the complement, probability $O(1/(ml))$ by Chebyshev, the
+normalized average is at most $m-1$. Thus the expected common bound
+is $O(m/l)=O(4^{-|u|})$. Cauchy--Schwarz first within and then between
+samples bounds the expected absolute covariance by a constant times
+$2^{-|u|-|v|}$. These summable tails give convergence in probability
+by Markov's inequality and fixed-window convergence. The constants
+follow by summation. For example $A_a(h)\le h^a/a$ gives
+$c(u,v)\le \pi^2 2^{-|u|-|v|}/(6\ln^22)$. Truncating both offsets
+at 32 costs less than $10^{-8}$. Except at $(0,0)$, evaluated exactly,
+the product of the three geometric bases is at most $1/4$, so 60
+terms suffice for the displayed precision.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/chain.png}\\
+\small Figure 2. Distributed release, unit gaps. Points use a separate
+deterministic sample stream for Gaussian and uniform-box entries.
+The dashed comparison in the lower panels uses the infinite-window
+formulas. Near the outer endpoints a finite trajectory omits tail terms.
+\end{center}
+In this second experiment the Haar means for $N=14$ (24 draws) at
+completion were $P_N=49$, $R_N=47.80024$, $V_N=5.43014$
+(sample standard error $0.01792$), diagonal sum $2.38822$.
+The uniform-box means were $49,47.80856,5.33425,2.36466$ respectively.
+The common limiting law allows different finite corrections.
+At halfway the Haar adjacent covariance was $0.33400$ with sample
+standard error $0.00146$. All pair covariances were computed on the same
+vector per trajectory. The full sum was checked against the squared
+norm of the summed centered vectors. The two series of simulations
+use different deterministic pseudorandom streams and the same
+eigensolver. Their reported errors describe sampling variation only.

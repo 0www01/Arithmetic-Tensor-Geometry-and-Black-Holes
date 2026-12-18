@@ -1,0 +1,105 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "seed": 82643,
+  "matchings": [
+    {
+      "n": 4,
+      "matchings": 3,
+      "profiles": 2,
+      "distinct_cost_profiles": 1,
+      "max_spread": 0.8284271247461903
+    },
+    {
+      "n": 6,
+      "matchings": 15,
+      "profiles": 5,
+      "distinct_cost_profiles": 4,
+      "max_spread": 2.4641016151377553
+    },
+    {
+      "n": 8,
+      "matchings": 105,
+      "profiles": 14,
+      "distinct_cost_profiles": 13,
+      "max_spread": 4.640465421878601
+    },
+    {
+      "n": 10,
+      "matchings": 945,
+      "profiles": 42,
+      "distinct_cost_profiles": 41,
+      "max_spread": 8.009469040600191
+    }
+  ],
+  "max_spectrum_error": 3.885780586188048e-16,
+  "fidelity": [
+    {
+      "n": 64,
+      "t": 48.30338552032757,
+      "fidelity_lower": 0.7765100264850229,
+      "fidelity_upper": 0.8727382918292692,
+      "flag_fidelity": 1.0
+    },
+    {
+      "n": 256,
+      "t": 177.90017401958943,
+      "fidelity_lower": 0.6918797890884857,
+      "fidelity_upper": 0.7796745145565092,
+      "flag_fidelity": 1.0
+    },
+    {
+      "n": 512,
+      "t": 349.35272385790614,
+      "fidelity_lower": 0.6536178992457873,
+      "fidelity_upper": 0.7329866319936769,
+      "flag_fidelity": 1.0
+    },
+    {
+      "n": 1024,
+      "t": 691.5541904071579,
+      "fidelity_lower": 0.6225073703717605,
+      "fidelity_upper": 0.6901640426712983,
+      "flag_fidelity": 1.0
+    }
+  ],
+  "arithmetic": [
+    {
+      "n": 60,
+      "q": 20,
+      "shift": 0,
+      "construction_squared_error": 0.3774950888920307,
+      "limit": 0.4166666666666667
+    },
+    {
+      "n": 240,
+      "q": 80,
+      "shift": 0,
+      "construction_squared_error": 0.3968484724689345,
+      "limit": 0.4166666666666667
+    },
+    {
+      "n": 960,
+      "q": 320,
+      "shift": 0,
+      "construction_squared_error": 0.40670428443542905,
+      "limit": 0.4166666666666667
+    },
+    {
+      "n": 1920,
+      "q": 640,
+      "shift": 0,
+      "construction_squared_error": 0.40961163115931276,
+      "limit": 0.4166666666666667
+    },
+    {
+      "n": 24000,
+      "q": 8000,
+      "shift": 0,
+      "construction_squared_error": 0.4146661746111386,
+      "limit": 0.4166666666666667
+    }
+  ]
+}

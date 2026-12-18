@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.31in,textheight=8.86in,centering,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,graphicx,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr,caption,enumitem,titlesec,cite}
+\definecolor{ink}{HTML}{182E45}
+\definecolor{sea}{HTML}{096573}
+\definecolor{rust}{HTML}{A33D1F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,
+pdftitle={Geometric prices beyond the Page curve: equal marginal spectra, unequal fluctuations},
+pdfauthor={AI-assisted research draft. No named authors.}]{hyperref}
+\usepackage{bookmark}
+\graphicspath{{../figures/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{sea}GEOMETRIC PRICES BEYOND THE PAGE CURVE}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}EXPLORATORY PREPRINT}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}17 DEC 2026 \quad / \quad v0.1}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\captionsetup{font=small,labelfont={sf,bf,color=sea},margin=6pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\ep}{\varepsilon}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt}
+\setlist{nosep,leftmargin=1.6em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{sea} QUANTUM INFORMATION \ \ / \ \ MATHEMATICAL PHYSICS
+\hfill 17 DEC 2026}\\[-3pt]
+{\color{sea}\rule{\linewidth}{.75pt}}\par
+\vspace{9pt}
+{\noindent\LARGE\bfseries\color{ink}Geometric prices beyond the Page curve\par}
+\vspace{4pt}
+{\noindent\Large\color{ink}Equal marginal spectra, unequal fluctuations\par}
+\vspace{9pt}
+{\noindent\small\sffamily\color{rust}Exploratory preprint v0.1 \quad AI-assisted research \quad No named authors \quad Unrefereed\par}
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{sea}Abstract}\par
+\noindent
+An ordered radiation entropy curve discards the locations of correlations. How much more can a Euclidean tensor price detect? We give two tripartite pure states with identical Schmidt spectra at every cut and different exact prices. Allowing fixed infidelity removes the extensive price gap but leaves a difference in the second-order price of approximation. For orthogonally flagged products of shared labels we prove finite-block bounds and a normal approximation. The rate is an integral of cut entropies. The variance includes cross-covariances of the corresponding modular Hamiltonians. At the common rate on an equilateral triangle, one state has unit achievable squared fidelity at every block length while the other's optimum tends to one half. We also derive a joint price and precision limit for integer arrays with a common gathering point. A three-site example gives limiting relative squared error $5/12$. The converses use specified results of the December 2026 arithmetic tensor geometry preprint. The arithmetic limit depends on a chosen integral representation. The models describe finite radiation registers without gravitational dynamics.
+
+\vspace{7pt}
+\noindent{\small\textbf{Keywords}\quad asymptotic spectrum of tensors, multipartite entanglement, information spectrum, modular fluctuations, black hole information}\par
+\section{What a release curve can miss}
+Let four qubits be emitted in order $A,B,C,D$. In one state $A$ is paired with $C$ and $B$ with $D$. In a second state $A$ is paired with $D$ and $B$ with $C$. All pairs are maximally entangled. Both alternatives give the entropy history $0,1,2,1,0$ in bits. Yet detectors on consecutive corners of a unit square assign total wire lengths $2\sqrt2$ and $2$. This example, proposed in the human research brief, asks whether a difference survives a more complete entropy measurement.
+
+The square leaves an easy explanation. The entropy of $AC$ is zero in the first state and two in the second. Our principal example closes that loophole. Every bipartition has the same entire spectrum in the two states. Even the single-cut fluctuations agree. The difference at order $\sqrt n$ is a \emph{joint} fluctuation among cuts. It arises from optimizing approximation by arbitrary complex tensors of bounded spectral price. No protocol achieving that price as a communication budget is assumed.
+
+\subsection{Scope and dependencies}
+Sections~\ref{sec:release} and \ref{sec:example} give elementary separations relative to Euclidean price axioms. The approximation converse in Section~\ref{sec:rate} uses the correlation inequality of \cite{atg}. Section~\ref{sec:arith} uses a distinct two-error inequality and the amplification idea of Feng \cite{feng}. We prove our consequences below. We have neither certified the external preprints nor established priority for these consequences.
+
+\section{Physical and mathematical context}
+\paragraph{Page's calculation.}
+Hawking's semiclassical analysis gives particle production and motivates the pure-to-mixed problem \cite{hawking,loss}. For a Haar-distributed pure state on dimensions $m\leq n$, the mean smaller-system entropy in nats is
+$\sum_{j=n+1}^{mn}1/j-(m-1)/(2n)$, conjectured by Page and proved by Sen \cite{page,sen}. Page applied a random-state estimate to black hole radiation \cite{pageinfo}. Here a release curve is the entropy of successive prefixes of a \emph{specified} pure state. The distinction matters for the purification constraints behind the firewall argument \cite{amps} and for the recovery task of Hayden and Preskill \cite{hp}.
+
+\paragraph{Gravity and more detailed probes.}
+The holographic principle and AdS/CFT motivate boundary encodings \cite{hooft,suss,mal}. The static Ryu--Takayanagi prescription, its covariant extension and quantum extremal surfaces (QES) involve geometric extremization and, in the quantum version, bulk entropy \cite{rt,hrt,qes}. Schematically the island prescription in nats with $\hbar=1$ is
+\[
+ S(R)=\min_I\operatorname*{ext}_{\partial I}
+ \left\{\frac{\operatorname{Area}(\partial I)}{4G_N}
+ +S_{\rm bulk}(R\cup I)\right\}.
+\]
+The empty candidate is included. Evaporating models and replica wormholes provide settings for changes of saddle \cite{pen,aem,island,pssy,rep}. One-shot corrections \cite{akers}, capacity of entanglement \cite{cap2,cap} and black hole multi-entropy curves \cite{multi} already probe features beyond a single entropy. Here the additional quantity is a covariance of several cuts with weights fixed by an external placement.
+
+Perfect-tensor codes and random networks give relations between cuts and entanglement in specific regimes \cite{happy,random}. Integral geometry also appears in holographic reconstruction \cite{czech}. Our hyperplane measure lives in an auxiliary space of detector labels. It has no assumed bulk interpretation. Decoding hardness and geometric proposals for complexity \cite{hh,python} concern different resource models.
+
+\paragraph{Tensor theory.}
+Strassen's spectrum, quantum functionals and spectra for local operations involve several distinct preorders \cite{strassen,cvz,jv}. Multipartite inequivalence at fixed entropic data is a longstanding theme \cite{bennett}. We combine the Euclidean and arithmetic preprints \cite{etg,atg} with a type argument in the tradition of entanglement concentration and second-order source coding \cite{concentrate,datta}. The common flag is crucial. General simultaneous typicality is delicate \cite{collins}.
+
+Recent work studies spectral geometry \cite{zhou}, cut formulas and stabilizer states \cite{diao,diao2}, direct-sum defects \cite{heddon}, and coherent routing \cite{zhan}. Feng \cite{feng} explains fidelity bounds and proves a fixed-modulus amplification lemma. Our question concerns the distribution of prices after approximation of an inhomogeneous coherent sum, with a second random variable for arithmetic precision. We found no direct precedent for the combination in the sources inspected.
+
+\input{inputs}
+\input{release}
+\input{smooth}
+\input{arithmetic}
+\input{discussion}
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

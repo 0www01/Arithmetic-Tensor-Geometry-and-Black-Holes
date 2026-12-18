@@ -1,0 +1,132 @@
+\section{Approximate prices for coherent sums}\label{sec:rate}
+Let $Y_i$, $1\leq i\leq m$, be products of standard shared labels on $S$, allowing a simple product with all local dimensions one. Take nontrivial labels on at least two sites. Write $y_i=Y_i/\|Y_i\|_F$, $w_i=w(Y_i)$. A flag means that each site's Hilbert space is a direct sum of $m$ orthogonal spaces and that the same block index occurs at all sites. Consider the normalized pure state
+\begin{equation}\label{eq:flag}
+ \psi=\bigoplus_i e^{\mathrm i\phi_i}\sqrt{p_i}\,y_i,\qquad p_i>0,\qquad \sum_i p_i=1 .
+\end{equation}
+This is a coherent vector. Tracing out any nonempty set kills the coherences. A local diagonal unitary removes the phases. Local unitaries preserve the optimization below by mapping both the candidate and target, also for complex amplitudes.
+
+Draw $i$ with probability $p_i$. Define the random variable $J$ and its moments by
+\begin{equation}\label{eq:J}
+ J_i=w_i-D\log p_i,\qquad R=\E J=\sum_i p_iw_i+D h(p),\qquad V=\Var J .
+\end{equation}
+Let $J^{(n)}$ denote the sum of $n$ independent draws. The exact price and its excess obey
+\begin{equation}\label{eq:KL}
+ P_*=\cP(\psi)=D\log\sum_i2^{w_i/D},\qquad P_*-R=D\,D_{\rm KL}(p\Vert p^*),\quad
+ p_i^*=2^{(w_i-P_*)/D}.
+\end{equation}
+This follows by \eqref{eq:sum} and substitution, with divergence in bits. In particular $V=0$ if and only if $p=p^*$.
+
+For budget $B\geq0$ define
+\[
+ F_n(B)=\sup_{\|X\|_F=1,\,\cP(X)\leq B}|\langle X,\psi^{\otimes n}\rangle|^2,\qquad
+ B_n(f)=\inf\{B\geq0:F_n(B)\geq f\}, \quad 0<f<1 .
+\]
+Candidates have the same output spaces, with no flag constraint. The use of suprema avoids any need for closed price balls. Throughout, fidelity means squared overlap.
+
+\begin{theorem}[Finite-block bounds and dispersion]\label{th:smooth}
+Assume (E) and (C). For $u\geq0$,
+\begin{align}
+ \Prb[J^{(n)}\leq B]&\leq F_n(B),\label{eq:lo}\\
+ \sqrt{F_n(B)}&\leq \sqrt{\Prb[J^{(n)}\leq B+u]}+
+ (n+1)^{m-1}2^{-u/(2D)} .\label{eq:hi}
+\end{align}
+If $V>0$, with $\Phi$ the standard Gaussian distribution function,
+\begin{align}
+ F_n(nR+z\sqrt n)&\longrightarrow \Phi(z/\sqrt V),\label{eq:limit}\\
+ B_n(f)&=nR+\sqrt{nV}\,\Phi^{-1}(f)+O(\log(n+1)).\label{eq:second}
+\end{align}
+If $V=0$, then $nR-O_f(\log(n+1))\leq B_n(f)\leq nR$ and $F_n(nR)=1$.
+\end{theorem}
+\begin{proof}
+A word $a$ of length $n$ has probability $p_a=\prod_j p_{a_j}$, conditional price $w_a=\sum_j w_{a_j}$ and $J_a=w_a-D\log p_a$. Retain exactly the words with $J_a\leq B$ and normalize. Equation \eqref{eq:sum} bounds the exponential price of this vector by
+$\sum_{\rm retained}2^{w_a/D}\leq2^{B/D}\sum_{\rm retained}p_a$.
+Its squared overlap is the retained probability. If no words qualify the lower bound is trivial.
+
+A type $t=(n_1,\ldots,n_m)$ specifies the letter counts, so it contains $N_t=n!/\prod_i n_i!$ words and has probability $p_t=N_tp_a$ for any member $a$. Use $J_t$ for their common $J_a$. Within a type, reorder the factors at each site conditional on its word. The normalized type vector $\psi_t$ is then locally isometric, up to a phase, to the normalization of
+\begin{equation}\label{eq:type}
+ Y_t=D_S(N_t)\otimes\bigotimes_i Y_i^{\otimes n_i},\qquad
+ W_t=w(Y_t)=w_a+D\log N_t=J_t+D\log p_t .
+\end{equation}
+Each party knows the full word from its orthogonal flag. This is why the reordering is local.
+
+For any allowed $X$, equation \eqref{eq:cor} on this type gives the cancellation
+\[
+ \sqrt{p_t}\,|\langle X,\psi_t\rangle|
+ \leq \sqrt{p_t}\,2^{(B-W_t)/(2D)}
+ =2^{(B-J_t)/(2D)} .
+\]
+Sum this estimate on types with $J_t>B+u$. There are at most $(n+1)^{m-1}$ types. The remaining part of the target has norm equal to the square root of its probability, proving \eqref{eq:hi} by Cauchy--Schwarz.
+
+Choose $u=2D(m+1)\log(n+1)$ so the amplitude remainder is at most $(n+1)^{-2}$. The central limit theorem proves \eqref{eq:limit}. For the quantitative inverse, the Berry--Esseen bound gives a uniform distribution-function error $O(n^{-1/2})$ because $J$ has finite support. Around $z=\Phi^{-1}(f)$ the normal density is strictly positive. Shifting the unstandardized threshold by a sufficiently large fixed constant in each direction absorbs this error and the squared amplitude remainder. The upper bound on $B_n$ uses \eqref{eq:lo}, the lower uses \eqref{eq:hi} with an additional shift $-u$. For $V=0$, $J^{(n)}=nR$ identically, so the same inequalities prove the claim.
+\end{proof}
+
+For any fixed rate below $R$ the fidelity decays exponentially whenever the budget is nonnegative. Indeed choose $u$ linear in $n$ and smaller than the rate deficit times $n$. A bounded-variable large deviation estimate controls the first term in \eqref{eq:hi}, and the second decays exponentially. The corresponding statement above $R$ follows from \eqref{eq:lo}. This proof never assumes the candidate has a classical label decomposition.
+
+\subsection{The rate and variance as observables of cuts}
+For each nontrivial oriented cut $A\subset S$ let
+\[
+ \mu_A=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}
+ {\bf1}\{\{x\in S:g\cdot x>t\}=A\}\,\dd t.
+\]
+The weights sum to $D$. Let $\rho_A$ be the reduced state of $\psi$ and $K_A=(-\log\rho_A)\otimes\Id_{A^c}$ on its support, extended by zero on the kernel. Put $K_x=\sum_A\mu_A K_A$.
+
+\begin{proposition}[Cut covariance]\label{th:cov}
+For \eqref{eq:flag}, the spectral distribution of $K_x$ in $\psi$ is the law of $J$. In particular,
+\[
+ R=\sum_A\mu_A S(\rho_A),\qquad
+ V=\sum_{A,B}\mu_A\mu_B\operatorname{Re}
+ \langle\psi|(K_A-S_A)(K_B-S_B)|\psi\rangle ,
+\]
+where $S_A=S(\rho_A)$. These expressions are independent of a choice of flag description.
+\end{proposition}
+\begin{proof}
+In sector $i$ the reduced state at cut $A$ is flat on a subspace of rank $r_i(A)$ equal to the product of alphabet sizes crossing the cut. The distinct sectors are orthogonal on both shores. Thus $K_A y_i=(\log r_i(A)-\log p_i)y_i$. A label on $I$ is separated over a threshold interval of expected normalized length $\Delta(I)$, whence $\sum_A\mu_A\log r_i(A)=w_i$. All $y_i$ are simultaneous eigenvectors on the relevant span, with $K_x$ eigenvalues $J_i$. Taking the first two moments proves the result.
+\end{proof}
+
+There is no need for commuting modular Hamiltonians on the full physical space. Each diagonal term in the covariance is a capacity of entanglement in bit units. Off-diagonal terms require information about the joint state. For arbitrary states these moments can still be defined, but the approximation theorem has only been proved here under \eqref{eq:flag}. On a line, $R$ reduces to the gap-weighted prefix entropy sum, extending \eqref{eq:area} to the smoothed rate in this class.
+
+\section{A separation invisible to every marginal spectrum}\label{sec:example}
+Use three distinct sites $A,B,C$ with edge lengths $\ell_1,\ell_2,\ell_3$ and $D=\frac12\sum_i\ell_i$. Let $d\geq2$. Take local dimensions $2d+1$ and define
+\begin{align}
+ \ket{F_d}&=\frac1{\sqrt{3d}}\sum_{i=1}^d
+ \big(\ket{i,i,0}+\ket{d+i,0,i}+\ket{0,d+i,d+i}\big),\label{eq:F}\\
+ \ket{G_d}&=\frac1{\sqrt{3d}}\left(\sqrt d\ket{0,0,0}+
+ \sum_{i=1}^{2d}\ket{i,i,i}\right).\label{eq:G}
+\end{align}
+Here $F_d$ denotes a state, distinct from the budget-dependent function $F_n(B)$.
+
+\begin{theorem}[Equal spectra and different prices]\label{th:iso}
+Every nontrivial reduced density matrix of the two states on the same subsystem has the same spectrum. On any triangle of distinct sites, including a collinear triple, their exact prices satisfy
+\[
+ P_F=D\log\sum_{i=1}^3d^{\ell_i/D}
+ \ <\ P_G=D\log(2d+1).
+\]
+Their common smooth rate and respective variances are
+\begin{align*}
+ R&=D(\log3+\tfrac23\log d),\\
+ V_F&=(\log d)^2\Var_{\rm unif}(\ell_i),\qquad
+ V_G=\tfrac29 D^2(\log d)^2>V_F .
+\end{align*}
+For equilateral placement, $F_d$ has exact price $R$. At budget $nR$ the optimal fidelity for $G_d^{\otimes n}$ tends to $1/2$ while for $F_d^{\otimes n}$ it equals one. The approximation statements assume (C).
+\end{theorem}
+\begin{proof}
+The three summands grouped by which party is in level zero are disjoint locally, including at the spectator. Each is a maximally entangled $d$-wire times a spectator. Each single-party spectrum is $1/3$ once and $1/(3d)$ repeated $2d$ times, also read directly from \eqref{eq:G}. Purity handles the complementary cuts, including zero multiplicities by dimension.
+
+The direct-sum rule gives the prices. Set $u_i=\ell_i/D$ so $0<u_i\leq1$ and $\sum_i u_i=2$. Strict convexity gives $d^{u_i}\leq1+(d-1)u_i$ with at least one strict inequality. This proves the exact gap. The three equally likely flags have conditional prices $\ell_i\log d$. The diagonal has simple sectors with the single-party probabilities just computed. Substitution in \eqref{eq:J} gives the formulas. Since $\sum_i u_i^2<2$, their variance difference is $(\log d)^2(2D^2-\sum_i\ell_i^2)/3>0$. Equilateral placement gives $V_F=0$, and Theorem~\ref{th:smooth} completes the proof.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{shapes.pdf}
+\caption{Two equal sides of length one, $d=2$, with third side $0<r\leq2$. The vertical guide marks the equilateral case. The endpoint $r=0$ would merge two parties and is excluded.}
+\end{figure}
+
+\paragraph{A finite converse and a conversion obstruction.}
+Suppose the target diagonal has nonnegative amplitudes $g_j$ and let $x_j$ be the matching diagonal entries of any normalized candidate of price at most $B$. By aligning their phases locally and testing against the uniform diagonal of the full dimension in \eqref{eq:cor}, $\sum_j|x_j|\leq 2^{B/(2D)}$. Hence for any $\tau\geq0$
+\begin{equation}\label{eq:dual}
+ \sqrt{F_n(B)}\leq\|(g-\tau)_+\|_2+\tau 2^{B/(2D)} .
+\end{equation}
+Here $g$ includes all copies. The inequality follows by splitting each coefficient at $\tau$ and using $\sum_j|x_j|^2\le1$. Moreover a restriction of $F_d^{\otimes n}$ supplemented by wires of total price $b_n$ has price at most $nR+b_n$ on the equilateral triangle. To reach fixed $f>1/2$ for $G_d^{\otimes n}$ requires
+\[
+ b_n\geq \sqrt{nV_G}\,\Phi^{-1}(f)-O(\log(n+1)).
+\]
+This applies to every successful pure branch, regardless of probability, on the fixed sites. A conditional mixture also obeys a uniform branch fidelity bound by linearity against a pure target. We make no sufficiency claim about the number of wires.

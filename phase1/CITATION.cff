@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite by title and version. This AI-assisted research draft has no named human author or independent peer review."
+title: "Geometric prices beyond the Page curve: equal marginal spectra, unequal fluctuations"
+type: software
+authors:
+  - name: "Arithmetic Tensor Geometry and Black Holes project (unnamed contributors)"
+version: "0.1.0"
+date-released: "2026-12-17"
+abstract: "Numerical experiments and proofs for spectral price, flag distributions and modular errors in ordered quantum registers."
+keywords:
+  - tensor geometry
+  - quantum information
+  - Page curve
+  - second-order asymptotics

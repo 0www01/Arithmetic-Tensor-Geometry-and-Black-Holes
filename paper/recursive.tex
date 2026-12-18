@@ -1,0 +1,97 @@
+\section{Nested and overlapping records}
+Consider a finite expression for a unit vector, with three operations.
+A leaf is a normalized product of uniform shared indices, including the
+empty product. A product node takes a tensor product on distinct legs.
+Its children may overlap in sites. A sum node on $I$, $|I|\ge2$, takes
+an orthogonal direct sum \emph{only on $I$}, with children supported
+inside $I$. Its amplitudes are $\sqrt{p_i}$ with $p_i>0$ summing to one.
+Local phases are immaterial. Pad absent sites inside $I$ by unit legs
+before taking the sum. Allow local isometries at each stage. Each sum
+node has its own probabilities, independent of other choices conditional
+on its activation. The root uses the ambient site set $S$.
+Define a real random variable $J$ recursively. At a leaf use its price,
+at products add independent values, and at a sum choose $i$ with
+probability $p_i$ and return
+\[
+                 J_i-\Delta(I)\log p_i .
+\]
+Decisions made below a sum can thus depend on the parent. The price
+itself obeys the same product rule but the sum recursion
+$\Delta(I)\log\sum_i2^{P_i/\Delta(I)}$ by compatibility and induction.
+
+\begin{theorem}[Recursive concentration]
+Under (E) and (C), write $D=\Delta(S)$, $R=\mathbb E J$, $V=\operatorname{Var}J$,
+$T=(n+1)^k$, where $k$ sums the arities of all sum nodes.
+For $u\ge0$, $B\ge0$, the optimum over arbitrary unit candidates satisfies
+\[
+ \Pr[J^{(n)}\le B-D\log T]\le F_n(B),\qquad
+ \sqrt{F_n(B)}\le \sqrt{\Pr[J^{(n)}\le B+u]}+T2^{-u/(2D)} .
+\]
+Here the superscript denotes an independent sum. For fixed $0<h<1$,
+the infimum budget for fidelity at least $h$ is
+$nR+\sqrt{nV}\Phi^{-1}(h)+O_h(\log(n+1))$.
+\end{theorem}
+\begin{proof}
+Record child counts at each sum node over all active copies, counting
+inactive nodes by zeros. There are at most $T$ tables. We prove by
+induction that each nonempty table gives an orthogonal component with
+mass $p_t$, whose normalized vector is locally isometric to a product
+of uniform shared indices of price
+\[
+ W_t=J_t+\sum_v\Delta(I_v)\log b_v,\qquad
+ p_t=\prod_v b_v,\qquad J_t+D\log p_t\le W_t\le J_t .
+\]
+Here $b_v$ is the multinomial probability of the recorded counts given
+their total, $J_t$ is the value of the sum of surprises plus leaf costs,
+and $v$ ranges over sum nodes. Leaves are immediate. At products the
+component spaces tensor, the masses multiply, and all recorded costs
+add. At a sum, the local flags distinguish each child word at every
+site in $I_v$. For fixed counts, reorder that word locally to group
+equal children, retaining its index in the list of $N$ words. This is
+a local identification of a direct sum of equal tensor spaces with a
+word register times one such space. Applying the child constructions
+now produces an additional uniform diagonal of size $N$ on $I_v$.
+The probability factor is $b_v=N\prod_i p_i^{n_i}$. Its cost
+$\Delta(I_v)\log N$ gives the displayed recursion. Outside $I_v$ the
+word controls no operation. Orthogonality follows by splitting first
+at distinct counts or using the child orthogonality inside identical
+words. The inequalities use $0\le\Delta(I_v)\le D$.
+
+Keep whole components satisfying the lower threshold and renormalize.
+The sum bound pays at most $D\log T$ extra. If none qualify use zero
+as a trivial fidelity lower bound. For each high component the amplitude
+against a unit candidate is at most
+$\sqrt{p_t}2^{(B-W_t)/(2D)}\le2^{(B-J_t)/(2D)}$ by (C).
+Sum these bounds and apply Cauchy--Schwarz to the low part.
+With $u=2D\log(T(n+1)^2)$ the remainder is at most $(n+1)^{-2}$.
+For positive variance the uniform Berry--Esseen error is $O(n^{-1/2})$
+by finite support. At a fixed interior normal quantile the density
+is positive, so a constant shift in the unstandardized threshold
+absorbs this error and the squared-bound correction. For zero variance
+the random sum is constant, giving the same budget estimate directly.
+\end{proof}
+
+\paragraph{Which modular assertion survives?}
+Write $S_A$ for cut entropy, $K_A$ for the lifted negative log marginal
+(zero on its kernel), and $K=\sum_A\mu_A K_A$. Define $L_A$ on one
+realization by adding the log sizes of crossing leaf labels and
+$-\log p_i$ only for active sums whose support crosses $A$.
+At products the reduced states tensor. At a crossed sum the reduction
+is block diagonal and the lifted logarithm on a child adds
+$-\log p_i$. At an uncrossed sum the whole node is pure on one
+shore, so its logarithm annihilates its own vector. Induction therefore
+gives $K_A\psi=\sum_\omega\sqrt{p_\omega}L_A(\omega)y_\omega$
+in the orthonormal expansion by complete choices. Since
+$\sum_A\mu_A L_A=J$, taking inner products gives
+\[
+ R=\sum_A\mu_A S_A,\qquad
+ V=\sum_{A,B}\mu_A\mu_B\operatorname{Re}
+ \langle (K_A-S_A)\psi,(K_B-S_B)\psi\rangle .
+\]
+This argument only uses the action on $\psi$. An uncrossed node's
+support projector need not fix individual words. For instance a
+nonuniform entangled pair on $AB$ times a pure spectator on $C$ on
+its own has zero internal modular logarithm for the cut $AB$. In a
+product with another crossing pair of positive entropy that cut
+logarithm contains the projector onto the uncut pair. Thus one should
+not infer the full spectral law by this argument.
